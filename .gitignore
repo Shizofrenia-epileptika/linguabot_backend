@@ -1,0 +1,14 @@
+.env.example
+.venv
+config/__pycache__
+config/__pycache__/*
+modules/__pycache__
+modules/__pycache__/*
+modules/users/__pycache__
+modules/users/__pycache__/*
+modules/placement_test/management/__pycache__
+modules/placement_test/management/__pycache__/*
+modules/placement_test/management/commands/__pycache__
+modules/placement_test/management/commands/__pycache__/*
+modules/placement_test/__pycache__
+modules/placement_test/__pycache__/*
