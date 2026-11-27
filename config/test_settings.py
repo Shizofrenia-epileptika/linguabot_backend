@@ -6,3 +6,4 @@ DATABASES = {
         "NAME": ":memory:",
     }
 }
+DEMO_MODE = True

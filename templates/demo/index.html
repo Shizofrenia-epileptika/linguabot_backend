@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linguabot — учебный кабинет</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172c35;
+      --muted: #647980;
+      --paper: #f3f7f3;
+      --card: #fff;
+      --green: #137b68;
+      --green-dark: #0c5d50;
+      --line: #dce8e2;
+      --gold: #f1c66d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.5 "Segoe UI", sans-serif;
+    }
+    header {
+      align-items: center;
+      background: #e4f0e9;
+      display: flex;
+      justify-content: space-between;
+      padding: 18px max(5vw, 22px);
+    }
+    .brand { font-size: 22px; font-weight: 800; letter-spacing: -.5px; }
+    .brand span { color: var(--green); }
+    .badge {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--green-dark);
+      font-size: 13px;
+      padding: 6px 12px;
+    }
+    main { margin: 34px auto 70px; max-width: 1080px; padding: 0 20px; }
+    .hero {
+      background: var(--green-dark);
+      border-radius: 24px;
+      color: #fff;
+      margin-bottom: 22px;
+      padding: 30px clamp(22px, 5vw, 52px);
+    }
+    .hero h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.12; margin: 8px 0; }
+    .hero p { color: #d2e8de; margin-bottom: 0; max-width: 660px; }
+    .eyebrow { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; }
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 24px #204a3310;
+    }
+    .wide { grid-column: 1 / -1; }
+    h2 { font-size: 21px; margin: 0 0 14px; }
+    h3 { font-size: 16px; margin: 0 0 6px; }
+    p { margin-top: 6px; }
+    .muted, .hint { color: var(--muted); font-size: 14px; }
+    form { display: grid; gap: 10px; }
+    label { color: var(--muted); display: grid; font-size: 13px; font-weight: 650; gap: 5px; }
+    input, select {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
+      font: inherit;
+      min-height: 42px;
+      padding: 9px 11px;
+      width: 100%;
+    }
+    button {
+      background: var(--green);
+      border: 0;
+      border-radius: 10px;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      min-height: 42px;
+      padding: 9px 14px;
+    }
+    button:hover { background: var(--green-dark); }
+    button.secondary { background: #edf5f0; color: var(--green-dark); }
+    button.secondary:hover { background: #dcece3; }
+    button:disabled { cursor: wait; opacity: .6; }
+    .row { align-items: end; display: flex; flex-wrap: wrap; gap: 10px; }
+    .row > label { flex: 1; min-width: 170px; }
+    .hidden { display: none !important; }
+    .stack { display: grid; gap: 12px; }
+    .scenario, .exercise, .question, .chat-message {
+      background: #f8fbf8;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .scenario { margin-top: 12px; }
+    .exercise { display: grid; gap: 9px; margin-top: 10px; }
+    .question { display: grid; gap: 8px; margin: 10px 0; }
+    .question label { color: var(--ink); font-size: 14px; }
+    .chat-log { display: grid; gap: 9px; margin: 14px 0; max-height: 330px; overflow-y: auto; }
+    .chat-message { max-width: 88%; white-space: pre-wrap; }
+    .chat-message.user { background: #e3f2ea; justify-self: end; }
+    .correction { border-left: 3px solid var(--gold); margin-top: 9px; padding-left: 10px; }
+    .stats { display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); margin: 12px 0; }
+    .stat { background: #f2f8f3; border-radius: 12px; padding: 14px; }
+    .stat strong { display: block; font-size: 24px; }
+    .notice { border-radius: 10px; margin: 12px 0; padding: 12px 14px; }
+    .notice.error { background: #fff0ed; color: #8c3022; }
+    .notice.success { background: #e4f4e9; color: #195b36; }
+    #toast { bottom: 18px; left: 50%; max-width: 90vw; position: fixed; transform: translateX(-50%); z-index: 4; }
+    footer { color: var(--muted); font-size: 13px; padding: 26px; text-align: center; }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+      .wide { grid-column: auto; }
+      .stats { grid-template-columns: 1fr; }
+      header { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">lingua<span>bot</span></div>
+    <div class="badge">Демонстрационная сборка · локальная база</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Языки · практика · прогресс</div>
+      <h1>Учитесь говорить увереннее</h1>
+      <p>Выберите язык, пройдите короткое тестирование, выполните упражнение и попробуйте чат с локальным помощником.</p>
+    </section>
+
+    <div id="toast" class="notice hidden"></div>
+    <div class="grid">
+      <section id="auth-card" class="card">
+        <h2>Вход в учебный кабинет</h2>
+        <p class="muted">Для демонстрации можно войти готовой учётной записью. Можно также зарегистрировать своего пользователя.</p>
+        <form id="auth-form">
+          <label>Email<input id="email" type="email" value="demo@linguabot.local" required></label>
+          <label>Пароль<input id="password" type="password" value="LinguabotDemo2026!" required></label>
+          <div class="row">
+            <button type="submit">Войти</button>
+            <button id="register" class="secondary" type="button">Создать аккаунт</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="account-card" class="card hidden">
+        <h2>Ваш профиль</h2>
+        <p id="profile" class="muted"></p>
+        <button id="logout" class="secondary" type="button">Выйти</button>
+      </section>
+
+      <section id="language-card" class="card hidden">
+        <h2>Изучаемый язык</h2>
+        <div class="row">
+          <label>Выберите язык<select id="language"></select></label>
+          <button id="save-language" type="button">Сохранить</button>
+        </div>
+        <p id="language-status" class="hint">Каталог языков загружается…</p>
+      </section>
+
+      <section id="progress-card" class="card hidden">
+        <h2>Прогресс</h2>
+        <div id="progress" class="muted">Здесь появятся результаты занятий.</div>
+        <button id="refresh-progress" class="secondary" type="button">Обновить</button>
+      </section>
+
+      <section id="scenarios-card" class="card wide hidden">
+        <h2>Сценарии и упражнения</h2>
+        <p class="muted">Выберите учебный сценарий, затем отправьте ответ в упражнении.</p>
+        <div id="scenarios" class="stack"></div>
+      </section>
+
+      <section id="test-card" class="card wide hidden">
+        <h2>Входной тест · английский</h2>
+        <p class="muted">18 вопросов оценивают уровень от A1 до C2. Ответы проверяются сервером.</p>
+        <button id="load-test" class="secondary" type="button">Загрузить вопросы</button>
+        <form id="test-form" class="stack"></form>
+        <div id="test-result"></div>
+      </section>
+
+      <section id="chat-card" class="card wide hidden">
+        <h2>Чат с ИИ-помощником</h2>
+        <p id="ai-mode" class="muted">Локальный демонстрационный режим. Для модели Ollama настройте локальный сервер.</p>
+        <div class="row">
+          <label>Сценарий чата<select id="chat-scenario"><option value="">Свободная практика</option></select></label>
+          <button id="new-chat" class="secondary" type="button">Новый диалог</button>
+        </div>
+        <div id="chat-log" class="chat-log"></div>
+        <form id="chat-form" class="row">
+          <label>Сообщение<input id="chat-input" maxlength="4000" placeholder="Например: I has a book." required></label>
+          <button type="submit">Отправить</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer>Linguabot · учебный проект · проверяйте конфигурацию перед использованием в production</footer>
+
+  <script>
+    const tokenKey = "linguabot.access";
+    let accessToken = localStorage.getItem(tokenKey);
+    let activeSession = null;
+    let scenariosCache = [];
+    let testQuestions = [];
+
+    const $ = (id) => document.getElementById(id);
+    const escapeText = (value) => String(value ?? "");
+
+    function notify(message, type = "success") {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.className = `notice ${type}`;
+      window.setTimeout(() => toast.classList.add("hidden"), 4200);
+    }
+
+    async function api(path, options = {}) {
+      const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+      if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+      const response = await fetch(path, { ...options, headers });
+      const text = await response.text();
+      let payload = {};
+      if (text) {
+        try { payload = JSON.parse(text); }
+        catch { payload = { detail: text }; }
+      }
+      if (!response.ok) {
+        const detail = payload.detail || JSON.stringify(payload);
+        throw new Error(`${response.status}: ${detail}`);
+      }
+      return payload;
+    }
+
+    function showAccount(isSignedIn) {
+      $("auth-card").classList.toggle("hidden", isSignedIn);
+      $("account-card").classList.toggle("hidden", !isSignedIn);
+      ["language-card", "progress-card", "scenarios-card", "test-card", "chat-card"]
+        .forEach((id) => $(id).classList.toggle("hidden", !isSignedIn));
+    }
+
+    async function signIn(email, password) {
+      const data = await api("/api/v1/auth/token/", {
+        method: "POST",
+        body: JSON.stringify({ email, password }),
+      });
+      accessToken = data.access;
+      localStorage.setItem(tokenKey, accessToken);
+      $("profile").textContent = `${data.user.email} · уровень ${data.user.current_lvl || "не определён"}`;
+      showAccount(true);
+      await loadDashboard();
+      notify("Вход выполнен.");
+    }
+
+    async function loadDashboard() {
+      const [languages, selected] = await Promise.all([
+        api("/api/v1/languages/"),
+        api("/api/v1/users/me/language/"),
+      ]);
+      $("language").replaceChildren(...languages.map((item) => {
+        const option = document.createElement("option");
+        option.value = item.code;
+        option.textContent = `${item.native_name} · ${item.name}`;
+        return option;
+      }));
+      if (selected.language) $("language").value = selected.language;
+      $("language-status").textContent = "Выбор сохраняется в профиле.";
+      await Promise.all([loadScenarios(), loadProgress()]);
+    }
+
+    async function loadScenarios() {
+      const language = $("language").value || "en";
+      scenariosCache = await api(`/api/v1/scenarios/?language=${encodeURIComponent(language)}`);
+      const root = $("scenarios");
+      const chatSelect = $("chat-scenario");
+      root.replaceChildren();
+      chatSelect.replaceChildren(new Option("Свободная практика", ""));
+      scenariosCache.forEach((scenario) => {
+        const scenarioOption = new Option(`${scenario.title} · ${scenario.level}`, scenario.id);
+        chatSelect.add(scenarioOption);
+        const card = document.createElement("article");
+        card.className = "scenario";
+        const heading = document.createElement("h3");
+        heading.textContent = `${scenario.title} · ${scenario.level}`;
+        const description = document.createElement("p");
+        description.className = "muted";
+        description.textContent = scenario.description;
+        card.append(heading, description);
+        scenario.exercises.forEach((exercise) => {
+          const task = document.createElement("div");
+          task.className = "exercise";
+          const prompt = document.createElement("strong");
+          prompt.textContent = exercise.prompt;
+          const select = document.createElement("select");
+          select.append(new Option("Выберите ответ…", ""));
+          exercise.options.forEach((choice) => select.add(new Option(choice, choice)));
+          const submit = document.createElement("button");
+          submit.type = "button";
+          submit.textContent = "Проверить ответ";
+          submit.addEventListener("click", async () => {
+            try {
+              if (!select.value) throw new Error("Сначала выберите вариант ответа.");
+              const result = await api(`/api/v1/exercises/${exercise.id}/submit/`, {
+                method: "POST",
+                body: JSON.stringify({ answer: select.value }),
+              });
+              notify(result.is_correct ? "Верно! Ответ сохранён." : `Пока неверно. Правильный ответ: ${result.correct_answer}`);
+              await loadProgress();
+            } catch (error) { notify(error.message, "error"); }
+          });
+          task.append(prompt, select, submit);
+          card.append(task);
+        });
+        root.append(card);
+      });
+    }
+
+    async function loadProgress() {
+      const data = await api("/api/v1/progress/");
+      const root = $("progress");
+      root.replaceChildren();
+      const stats = document.createElement("div");
+      stats.className = "stats";
+      [
+        ["Уровень", data.current_level || "—"],
+        ["Активности", data.completed_activities],
+        ["Баллы", `${data.score}/${data.max_score}`],
+      ].forEach(([label, value]) => {
+        const item = document.createElement("div");
+        item.className = "stat";
+        const strong = document.createElement("strong");
+        strong.textContent = escapeText(value);
+        const caption = document.createElement("span");
+        caption.className = "muted";
+        caption.textContent = label;
+        item.append(strong, caption);
+        stats.append(item);
+      });
+      root.append(stats);
+      const languageTotals = document.createElement("p");
+      languageTotals.className = "muted";
+      languageTotals.textContent = data.by_language.length
+        ? data.by_language.map((item) => `${item.language_code}: ${item.completed} активностей`).join(" · ")
+        : "Выполните упражнение или пройдите тест, чтобы увидеть статистику.";
+      root.append(languageTotals);
+    }
+
+    function addChatMessage(message) {
+      const bubble = document.createElement("div");
+      bubble.className = `chat-message ${message.role}`;
+      bubble.textContent = message.content;
+      (message.corrections || []).forEach((correction) => {
+        const note = document.createElement("div");
+        note.className = "correction";
+        note.textContent = `${correction.original} → ${correction.corrected}. ${correction.explanation}`;
+        bubble.append(note);
+      });
+      $("chat-log").append(bubble);
+      $("chat-log").scrollTop = $("chat-log").scrollHeight;
+    }
+
+    async function ensureChatSession() {
+      if (activeSession) return activeSession;
+      const body = { language: $("language").value || "en" };
+      if ($("chat-scenario").value) body.scenario_id = Number($("chat-scenario").value);
+      activeSession = await api("/api/v1/chat/sessions/", {
+        method: "POST",
+        body: JSON.stringify(body),
+      });
+      return activeSession;
+    }
+
+    $("auth-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      try { await signIn($("email").value, $("password").value); }
+      catch (error) { notify(error.message, "error"); }
+    });
+
+    $("register").addEventListener("click", async () => {
+      try {
+        const email = $("email").value;
+        const password = $("password").value;
+        await api("/api/v1/auth/register/", {
+          method: "POST",
+          body: JSON.stringify({ email, password }),
+        });
+        await signIn(email, password);
+      } catch (error) { notify(error.message, "error"); }
+    });
+
+    $("logout").addEventListener("click", () => {
+      accessToken = null;
+      activeSession = null;
+      localStorage.removeItem(tokenKey);
+      showAccount(false);
+    });
+
+    $("save-language").addEventListener("click", async () => {
+      try {
+        await api("/api/v1/users/me/language/", {
+          method: "PUT",
+          body: JSON.stringify({ language: $("language").value }),
+        });
+        activeSession = null;
+        await loadScenarios();
+        notify("Язык обучения сохранён.");
+      } catch (error) { notify(error.message, "error"); }
+    });
+
+    $("refresh-progress").addEventListener("click", () => loadProgress().catch((error) => notify(error.message, "error")));
+
+    $("load-test").addEventListener("click", async () => {
+      try {
+        testQuestions = await api("/api/v1/placement-test/questions/");
+        const form = $("test-form");
+        form.replaceChildren();
+        testQuestions.forEach((question, index) => {
+          const wrapper = document.createElement("div");
+          wrapper.className = "question";
+          const title = document.createElement("strong");
+          title.textContent = `${index + 1}. [${question.level}] ${question.prompt}`;
+          const select = document.createElement("select");
+          select.dataset.itemId = question.id;
+          select.append(new Option("Выберите ответ…", ""));
+          question.options.forEach((choice) => select.add(new Option(choice, choice)));
+          wrapper.append(title, select);
+          form.append(wrapper);
+        });
+        const submit = document.createElement("button");
+        submit.type = "submit";
+        submit.textContent = "Отправить ответы и узнать уровень";
+        form.append(submit);
+      } catch (error) { notify(error.message, "error"); }
+    });
+
+    $("test-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      try {
+        const answers = [...$("test-form").querySelectorAll("select[data-item-id]")].map((select) => ({
+          item_id: Number(select.dataset.itemId),
+          answer: select.value,
+        }));
+        if (answers.some((answer) => !answer.answer)) throw new Error("Ответьте на все вопросы.");
+        const result = await api("/api/v1/placement-test/submit/", {
+          method: "POST",
+          body: JSON.stringify({ answers }),
+        });
+        $("test-result").textContent = `Ваш результат: ${result.result_level} · ${result.correct} из ${result.total} (${result.percentage}%).`;
+        $("profile").textContent = `${$("email").value} · уровень ${result.result_level}`;
+        await loadProgress();
+        notify("Результат теста сохранён.");
+      } catch (error) { notify(error.message, "error"); }
+    });
+
+    $("new-chat").addEventListener("click", () => {
+      activeSession = null;
+      $("chat-log").replaceChildren();
+      notify("Начат новый диалог.");
+    });
+
+    $("chat-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const input = $("chat-input");
+      const content = input.value.trim();
+      if (!content) return;
+      try {
+        const session = await ensureChatSession();
+        const data = await api(`/api/v1/chat/sessions/${session.id}/messages/`, {
+          method: "POST",
+          body: JSON.stringify({ content }),
+        });
+        addChatMessage(data.user_message);
+        addChatMessage(data.assistant_message);
+        $("ai-mode").textContent = data.provider === "ollama"
+          ? "Ответ сформирован подключённой локальной моделью Ollama."
+          : "Локальный сценарный помощник (демо), без внешнего AI-сервиса.";
+        input.value = "";
+        await loadProgress();
+      } catch (error) { notify(error.message, "error"); }
+    });
+
+    async function initialize() {
+      try {
+        await api("/api/v1/languages/").then((languages) => {
+          $("language").replaceChildren(...languages.map((item) => new Option(`${item.native_name} · ${item.name}`, item.code)));
+        });
+        if (accessToken) {
+          try {
+            const profile = await api("/api/v1/users/me/");
+            $("email").value = profile.email;
+            $("profile").textContent = `${profile.email} · уровень ${profile.current_lvl || "не определён"}`;
+            showAccount(true);
+            await loadDashboard();
+          } catch {
+            localStorage.removeItem(tokenKey);
+            accessToken = null;
+            showAccount(false);
+          }
+        } else {
+          showAccount(false);
+        }
+      } catch (error) { notify(error.message, "error"); }
+    }
+
+    initialize();
+  </script>
+</body>
+</html>

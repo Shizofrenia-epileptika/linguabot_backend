@@ -12,7 +12,7 @@ QUESTIONS = (
     ("A1", "grammar", "Complete: They ___ from Spain.", ["is", "are", "am"], "are"),
     ("A2", "grammar", "Complete: I ___ to the cinema yesterday.", ["go", "went", "gone"], "went"),
     ("A2", "vocabulary", "A person who teaches students is a ___.", ["teacher", "pilot", "farmer"], "teacher"),
-    ("A2", "grammar", "Choose the correct sentence.", ["There is some apples.", "There are some apples.", "There be some apples."], "There are some apples."),
+    ("A2", "grammar", "Choose the correct sentence about apples.", ["There is some apples.", "There are some apples.", "There be some apples."], "There are some apples."),
     ("B1", "grammar", "Complete: If it rains, we ___ at home.", ["stay", "will stay", "stayed"], "will stay"),
     ("B1", "vocabulary", "Choose the closest meaning of 'to avoid'.", ["to stay away from", "to look forward to", "to take care of"], "to stay away from"),
     ("B1", "grammar", "Complete: She has lived here ___ 2020.", ["for", "since", "during"], "since"),
@@ -45,21 +45,24 @@ class Command(BaseCommand):
         created = 0
         with transaction.atomic():
             with connection.cursor() as cursor:
+                level_placeholder = "%s::cefr_level" if connection.vendor == "postgresql" else "%s"
+                json_placeholder = "%s::jsonb" if connection.vendor == "postgresql" else "%s"
+                schema_prefix = "public." if connection.vendor == "postgresql" else ""
                 for level, skill, prompt, options_list, correct_answer in QUESTIONS:
                     cursor.execute(
-                        "SELECT id FROM public.level_test_items WHERE prompt = %s",
+                        f"SELECT id FROM {schema_prefix}level_test_items WHERE prompt = %s",
                         [prompt],
                     )
                     if cursor.fetchone() is not None:
                         continue
 
                     cursor.execute(
-                        """
-                        INSERT INTO public.level_test_items
+                        f"""
+                        INSERT INTO {schema_prefix}level_test_items
                             (level, skill, question_type, prompt, options,
                              correct_answer, source_id, origin)
-                        VALUES (%s::cefr_level, %s, %s, %s, %s::jsonb,
-                                %s::jsonb, %s, %s)
+                        VALUES ({level_placeholder}, %s, %s, %s, {json_placeholder},
+                                {json_placeholder}, %s, %s)
                         """,
                         [
                             level,

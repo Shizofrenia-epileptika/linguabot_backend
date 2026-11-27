@@ -19,6 +19,10 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt",
     "modules.users.apps.UsersConfig",
     "modules.placement_test.apps.PlacementTestConfig",
+    "modules.languages.apps.LanguagesConfig",
+    "modules.learning.apps.LearningConfig",
+    "modules.assistant.apps.AssistantConfig",
+    "modules.progress.apps.ProgressConfig",
 ]
 
 MIDDLEWARE = [
@@ -27,7 +31,14 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = "config.urls"
-TEMPLATES = []
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {"context_processors": []},
+    }
+]
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
@@ -62,6 +73,10 @@ SIMPLE_JWT = {
 }
 
 CEFR_LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
+DEMO_MODE = os.environ.get("DJANGO_DEMO_MODE", "false").lower() == "true"
+LOCAL_AI_PROVIDER = os.environ.get("LOCAL_AI_PROVIDER", "demo")
+LOCAL_AI_BASE_URL = os.environ.get("LOCAL_AI_BASE_URL", "http://127.0.0.1:11434")
+LOCAL_AI_MODEL = os.environ.get("LOCAL_AI_MODEL", "llama3.2")
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
 USE_I18N = True

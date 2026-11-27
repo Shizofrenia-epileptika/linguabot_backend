@@ -1,4 +1,5 @@
 import json
+from typing import Any, cast
 
 from django.db import connection, transaction
 from django.utils import timezone
@@ -6,6 +7,8 @@ from rest_framework import status
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
+from modules.progress.models import ProgressEvent
 
 from .models import LevelTestItem
 from .serializers import TestSubmissionSerializer
@@ -34,7 +37,12 @@ class SubmitPlacementTestView(APIView):
     def post(self, request):
         serializer = TestSubmissionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        answers = serializer.validated_data["answers"]
+        validated_data = serializer.validated_data
+        if validated_data is None:
+            raise ValidationError({"answers": "This field is required."})
+        answers = cast(dict[str, Any], validated_data).get("answers")
+        if not isinstance(answers, list):
+            raise ValidationError({"answers": "A list of answers is required."})
         item_ids = [answer["item_id"] for answer in answers]
         items = list(LevelTestItem.objects.filter(id__in=item_ids))
 
@@ -64,11 +72,14 @@ class SubmitPlacementTestView(APIView):
 
         with transaction.atomic():
             with connection.cursor() as cursor:
+                level_placeholder = "%s::cefr_level" if connection.vendor == "postgresql" else "%s"
+                json_placeholder = "%s::jsonb" if connection.vendor == "postgresql" else "%s"
+                schema_prefix = "public." if connection.vendor == "postgresql" else ""
                 cursor.execute(
-                    """
-                    INSERT INTO public.level_test_attempts
+                    f"""
+                    INSERT INTO {schema_prefix}level_test_attempts
                         (user_id, started_at, finished_at, result_level)
-                    VALUES (%s, %s, %s, %s::cefr_level)
+                    VALUES (%s, %s, %s, {level_placeholder})
                     RETURNING id
                     """,
                     [
@@ -80,10 +91,10 @@ class SubmitPlacementTestView(APIView):
                 )
                 attempt_id = cursor.fetchone()[0]
                 cursor.executemany(
-                    """
-                    INSERT INTO public.level_test_answers
+                    f"""
+                    INSERT INTO {schema_prefix}level_test_answers
                         (attempt_id, item_id, answer, is_correct, response_time_ms)
-                    VALUES (%s, %s, %s::jsonb, %s, %s)
+                    VALUES (%s, %s, {json_placeholder}, %s, %s)
                     """,
                     [
                         (
@@ -97,9 +108,17 @@ class SubmitPlacementTestView(APIView):
                     ],
                 )
                 cursor.execute(
-                    'UPDATE public."Users" SET current_lvl = %s::cefr_level WHERE id = %s',
+                    f'UPDATE {schema_prefix}"Users" SET current_lvl = {level_placeholder} WHERE id = %s',
                     [result["result_level"], request.user.pk],
                 )
+            ProgressEvent.objects.create(
+                user_id=request.user.pk,
+                language_code="en",
+                event_type="placement_test",
+                reference_id=attempt_id,
+                score=result["correct"],
+                max_score=result["total"],
+            )
 
         return Response(
             {
