@@ -1,5 +1,6 @@
 import json
 
+from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import connection, transaction
 
@@ -28,9 +29,15 @@ QUESTIONS = (
 
 
 class Command(BaseCommand):
-    help = "Add the built-in English placement questions to the existing PostgreSQL schema."
+    help = "Add original sample questions to the isolated SQLite demo database."
 
     def handle(self, *args, **options):
+        if not settings.DEMO_MODE or connection.vendor != "sqlite":
+            raise RuntimeError(
+                "seed_placement_test is restricted to the isolated SQLite demo database. "
+                "The restored PostgreSQL database already has its own test questions."
+            )
+
         source = DataSource.objects.filter(
             name="Linguabot original placement questions"
         ).first()

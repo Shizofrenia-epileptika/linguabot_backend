@@ -1,5 +1,6 @@
+from django.conf import settings
 from django.core.management.base import BaseCommand
-from django.db import transaction
+from django.db import connection, transaction
 
 from modules.learning.models import Exercise, Scenario
 
@@ -45,6 +46,12 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        if not settings.DEMO_MODE or connection.vendor != "sqlite":
+            raise RuntimeError(
+                "seed_learning is restricted to the isolated SQLite demo database. "
+                "The restored PostgreSQL database already has learning content."
+            )
+
         created_scenarios = 0
         created_exercises = 0
         for item in SCENARIOS:

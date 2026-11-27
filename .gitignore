@@ -16,6 +16,7 @@ REPORT_WEEK_1.md
 REPORT_WEEK_2.md
 REPORT_WEEK_3.md
 demo.sqlite3
+demo_local.sqlite3
 .env
 modules/languages/__pycache__
 modules/languages/__pycache__/*

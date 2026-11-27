@@ -23,10 +23,10 @@ class UserApiTests(TestCase):
         with connection.cursor() as cursor:
             cursor.execute(
                 """
-                CREATE TABLE "Users" (
+                CREATE TABLE users (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     email TEXT NOT NULL,
-                    password TEXT NOT NULL,
+                    password_hash TEXT NOT NULL,
                     current_lvl TEXT NULL,
                     created_at DATETIME NOT NULL
                 )
@@ -36,7 +36,7 @@ class UserApiTests(TestCase):
     @classmethod
     def tearDownClass(cls):
         with connection.cursor() as cursor:
-            cursor.execute('DROP TABLE "Users"')
+            cursor.execute("DROP TABLE users")
         super().tearDownClass()
 
     def test_registration_login_and_profile_update(self):

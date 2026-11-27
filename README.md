@@ -2,58 +2,63 @@
 
 Django REST Framework modular monolith for a language-learning application. The repository includes an API and a small browser-based demo screen for recording a feature walkthrough.
 
-## Run the demo locally
+## Run using the restored PostgreSQL database
 
-The demo uses a separate SQLite database (`demo.sqlite3`) and does not connect to or alter the project's existing PostgreSQL database.
+The restored backup was found in the local PostgreSQL database `linguabot_local` on port `5432`. The actual schema includes the lower-case `users` table with a `password_hash` column, 40 placement-test questions, 12 scenarios and 120 exercises. The `.env` file is loaded automatically and is excluded from Git; do not share or commit it.
 
-In PowerShell, from the repository directory:
+From PowerShell in the repository directory, run:
+
+```powershell
+.\run_local.ps1
+```
+
+The script checks settings, applies additive Django migrations (including Django auth/content-type support, language preferences and progress), and starts the server at `http://127.0.0.1:8000/`. The migrations router leaves the restored `scenarios`, `exercises`, `exercise_attempts`, `chat_sessions`, and `chat_messages` tables in place; APIs read and write those existing tables rather than creating replacements.
+
+The restored backup initially had no user rows. A local demo account has now been created for the video walkthrough: `demo@linguabot.local` / `LinguabotDemo2026!`. Register another account from the login screen or API as needed; registration stores Django password hashes in the existing `users.password_hash` column.
+
+```powershell
+.\.venv\Scripts\python.exe manage.py test modules.users.tests modules.placement_test.tests --settings=config.test_settings
+```
+
+The existing database name is `linguabot_local`, not `postgres_local`. Local connection values are in the ignored `.env`; update that file only if your PostgreSQL connection changes. The example template `.env.example` contains placeholders.
+
+The browser UI is available at `/`; the API health endpoint is `/api/v1/health/`.
+
+## Run the isolated SQLite demo
+
+The SQLite demo remains available as a separate fallback. It uses `demo_local.sqlite3` and does not connect to or modify PostgreSQL:
 
 ```powershell
 .\run_demo.ps1
 ```
 
-The script applies Django migrations, creates the legacy tables needed by the current API in the demo database, loads original sample questions and learning exercises, and starts the server at `http://127.0.0.1:8000/`.
-
-Demo account:
-
-- Email: `demo@linguabot.local`
-- Password: `LinguabotDemo2026!`
-
-The setup command is restricted to `config.demo_settings` and a SQLite connection. To initialize without starting the server:
-
-```powershell
-.\.venv\Scripts\python.exe manage.py setup_demo --settings=config.demo_settings
-```
-
-To run the checks:
-
-```powershell
-.\.venv\Scripts\python.exe manage.py check --settings=config.demo_settings
-.\.venv\Scripts\python.exe manage.py test modules.users.tests modules.placement_test.tests --settings=config.test_settings
-```
+Demo account: `demo@linguabot.local` / `LinguabotDemo2026!`. Demo seed commands are restricted to the isolated SQLite settings and cannot seed or add sample questions to the restored PostgreSQL database.
 
 ## What can be demonstrated
 
-1. Sign in with the demo account or register another account.
-2. Select Russian, English, or Italian.
+1. Sign in with the local demo account or register another account.
+2. Select English to use the scenarios and exercises included in the restored backup.
 3. Browse the sample A1 scenario and submit an exercise; its result is recorded.
-4. Load and submit the 18-question English placement test; the API records answers and updates the profile level.
+4. Load and submit the 40-question English placement test from the backup; the API records answers and updates the profile level.
 5. Send a message to the local tutor and view the persisted conversation and any correction.
 6. Refresh the progress card to see activity totals.
 
 The built-in tutor is deterministic demonstration logic, not a trained language model. To connect an already-running local Ollama server, set `LOCAL_AI_PROVIDER=ollama`, `LOCAL_AI_BASE_URL` and `LOCAL_AI_MODEL` in the process environment. The adapter sends requests to Ollama's local `/api/chat` endpoint and returns an explicit service error if Ollama is unavailable; it does not silently substitute the demo response. Ollama integration has not been validated against a running model in this workspace.
 
-## Existing PostgreSQL database
+## Restored PostgreSQL schema
 
-The normal project settings connect to PostgreSQL using `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` and `POSTGRES_PORT`. Django migrations create the new language preference, learning content, chat history, and progress tables. Legacy user and placement-test models are unmanaged and map to the supplied schema.
+The project loads `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` and `POSTGRES_PORT` from `.env`. Legacy user and placement-test models map to the restored schema. The models for existing learning content, exercise attempts, and chat history are unmanaged and map directly to the existing PostgreSQL tables. New Django-owned tables store selected language and progress events.
 
-Before using the existing database:
+Verified facts from the restored database:
 
-1. Configure PostgreSQL environment variables in the process that starts Django. `.env.example` is a reference file; Django does not load it automatically.
-2. Confirm that the PostgreSQL enum `cefr_level` exists and has values `A1` through `C2`; its declaration is absent from the provided SQL schema.
-3. Review the existing `Users` records. The API stores Django password hashes for new accounts; it does not convert plaintext or incompatible legacy passwords.
-4. Check for duplicate email addresses and consider adding a unique constraint after reviewing existing data. The supplied `Users.email` column is not declared unique.
-5. Run `python manage.py migrate`, then `python manage.py seed_placement_test`. The connection to the target PostgreSQL server and the schema have not been verified from this development environment.
+- PostgreSQL 18 is responding on `127.0.0.1:5432`.
+- The existing database is `linguabot_local`; a database named `postgres_local` was not present when inspected.
+- The `cefr_level` enum exists with values A1, A2, B1, B2, C1 and C2.
+- `users` is empty and enforces a unique email address.
+- The backup contains 40 level-test items across A1–B2, 12 English-learning scenarios and 120 exercises.
+- The schema does not record a language code for each scenario or exercise. The existing learning content is therefore exposed as English learning; the Russian/Italian sample courses are available only in the isolated demo mode.
+
+Do not run `seed_placement_test` or `seed_learning` against PostgreSQL. The restored backup already has learning content; those commands are deliberately restricted to the SQLite demo.
 
 Do not use the development secret key or `DJANGO_DEBUG=true` in production.
 
@@ -91,7 +96,7 @@ Placement-test request example:
 }
 ```
 
-The complete placement submission must include one answer per question currently in the database. The sample test contains 18 English questions, three per CEFR level. The score is a basic placement heuristic, not an official CEFR certification.
+The complete placement submission must include one answer per question currently in the database. The restored backup contains 40 English questions across levels A1–B2. The score is a basic placement heuristic, not an official CEFR certification.
 
 Chat-session request:
 

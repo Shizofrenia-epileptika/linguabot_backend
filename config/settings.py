@@ -58,6 +58,7 @@ DATABASES = {
 }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+DATABASE_ROUTERS = ["config.database_routers.ExistingSchemaRouter"]
 AUTHENTICATION_BACKENDS = ["modules.users.authentication.EmailBackend"]
 
 REST_FRAMEWORK = {

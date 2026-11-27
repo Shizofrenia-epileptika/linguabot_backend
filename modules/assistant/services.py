@@ -57,7 +57,8 @@ class OllamaTutor:
     def reply(self, *, language_code, user_message, history, scenario):
         language_names = {"ru": "Russian", "en": "English", "it": "Italian"}
         scenario_context = (
-            f" Practice scenario: {scenario.title}. {scenario.description}"
+            f" Practice scenario: {scenario.title}. "
+            f"{getattr(scenario, 'description', None) or getattr(scenario, 'goal', '')}"
             if scenario
             else ""
         )

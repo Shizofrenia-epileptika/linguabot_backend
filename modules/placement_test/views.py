@@ -60,7 +60,11 @@ class SubmitPlacementTestView(APIView):
             (
                 by_id[answer["item_id"]],
                 answer["answer"],
-                answers_match(answer["answer"], by_id[answer["item_id"]].correct_answer),
+                answers_match(
+                    answer["answer"],
+                    by_id[answer["item_id"]].correct_answer,
+                    by_id[answer["item_id"]].options,
+                ),
                 answer["response_time_ms"],
             )
             for answer in answers
@@ -116,7 +120,7 @@ class SubmitPlacementTestView(APIView):
                     ],
                 )
                 cursor.execute(
-                    f'UPDATE {schema_prefix}"Users" SET current_lvl = {level_placeholder} WHERE id = %s',
+                    f"UPDATE {schema_prefix}users SET current_lvl = {level_placeholder} WHERE id = %s",
                     [result["result_level"], request.user.pk],
                 )
             ProgressEvent.objects.create(

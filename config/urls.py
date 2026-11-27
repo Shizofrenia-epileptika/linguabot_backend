@@ -1,4 +1,3 @@
-from django.conf import settings
 from django.urls import include, path
 from django.views.generic import TemplateView
 
@@ -17,9 +16,5 @@ urlpatterns = [
     path("api/v1/chat/", include("modules.assistant.urls")),
     path("api/v1/progress/", include("modules.progress.urls")),
     path("api/v1/health/", HealthView.as_view(), name="health"),
+    path("", TemplateView.as_view(template_name="demo/index.html"), name="demo"),
 ]
-
-if settings.DEMO_MODE:
-    urlpatterns.append(
-        path("", TemplateView.as_view(template_name="demo/index.html"), name="demo")
-    )

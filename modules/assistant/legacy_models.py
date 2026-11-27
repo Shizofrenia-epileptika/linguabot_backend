@@ -1,11 +1,20 @@
 from django.db import models
 from django.utils import timezone
 
+from modules.learning.legacy_models import LegacyScenario
+
 
 class LegacyChatSession(models.Model):
     id = models.BigAutoField(primary_key=True)
     user_id = models.BigIntegerField()
-    scenario_id = models.BigIntegerField(null=True, blank=True)
+    scenario = models.ForeignKey(
+        LegacyScenario,
+        db_column="scenario_id",
+        null=True,
+        blank=True,
+        on_delete=models.DO_NOTHING,
+        related_name="+",
+    )
     started_at = models.DateTimeField(default=timezone.now)
     ended_at = models.DateTimeField(null=True, blank=True)
 
@@ -14,10 +23,19 @@ class LegacyChatSession(models.Model):
         db_table = "chat_sessions"
         ordering = ("-started_at", "-id")
 
+    @property
+    def language_code(self):
+        return "en"
+
 
 class LegacyChatMessage(models.Model):
     id = models.BigAutoField(primary_key=True)
-    session_id = models.BigIntegerField()
+    session = models.ForeignKey(
+        LegacyChatSession,
+        db_column="session_id",
+        on_delete=models.DO_NOTHING,
+        related_name="messages",
+    )
     role = models.TextField()
     content = models.TextField(db_column="text")
     corrections = models.JSONField(null=True, blank=True)
