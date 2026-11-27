@@ -6,17 +6,6 @@ from modules.learning.models import Exercise, Scenario
 
 SCENARIOS = (
     {
-        "language_code": "ru",
-        "level": "A1",
-        "title": "Первые фразы",
-        "description": "Практика простых приветствий и вежливых выражений.",
-        "exercises": (
-            ("vocabulary", "Choose the Russian translation of “Hello”.", ["Привет", "Пока", "Спасибо"], "Привет"),
-            ("vocabulary", "Choose the Russian translation of “Thank you”.", ["Пожалуйста", "Спасибо", "Извините"], "Спасибо"),
-            ("phrases", "Choose the Russian translation of “Goodbye”.", ["Здравствуйте", "Доброе утро", "До свидания"], "До свидания"),
-        ),
-    },
-    {
         "language_code": "en",
         "level": "A1",
         "title": "First conversations",
@@ -27,22 +16,11 @@ SCENARIOS = (
             ("phrases", "Complete: My name ___ Anna.", ["are", "is", "am"], "is"),
         ),
     },
-    {
-        "language_code": "it",
-        "level": "A1",
-        "title": "Primi saluti",
-        "description": "Practise simple Italian greetings and introductions.",
-        "exercises": (
-            ("vocabulary", "Choose the Italian translation of “Good morning”.", ["Buonasera", "Buongiorno", "Arrivederci"], "Buongiorno"),
-            ("vocabulary", "Choose the Italian translation of “Thank you”.", ["Per favore", "Grazie", "Scusa"], "Grazie"),
-            ("phrases", "Complete: Mi ___ Marco.", ["chiamo", "chiami", "chiamano"], "chiamo"),
-        ),
-    },
 )
 
 
 class Command(BaseCommand):
-    help = "Create the original sample learning content for Russian, English and Italian."
+    help = "Create sample English learning content."
 
     @transaction.atomic
     def handle(self, *args, **options):

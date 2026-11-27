@@ -33,3 +33,17 @@ class ChatMessage(models.Model):
 
     class Meta:
         ordering = ("created_at", "id")
+
+
+class ChatUserErrorMetadata(models.Model):
+    user_error_id = models.BigIntegerField(unique=True)
+    session_id = models.BigIntegerField()
+    turn_number = models.PositiveIntegerField()
+    explained_in_chat = models.BooleanField(default=False)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ("session_id", "turn_number", "id")
+        indexes = [
+            models.Index(fields=("session_id", "turn_number")),
+        ]

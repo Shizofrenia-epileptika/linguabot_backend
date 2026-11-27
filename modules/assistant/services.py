@@ -1,9 +1,10 @@
 import json
-import re
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 from django.conf import settings
+
+from .rule_catalog import RuleCatalogError, get_rule_catalog, select_explanations
 
 
 class AIServiceError(Exception):
@@ -11,70 +12,117 @@ class AIServiceError(Exception):
 
 
 class DemoTutor:
-    def reply(self, *, language_code, user_message, history, scenario):
+    def reply(
+        self,
+        *,
+        language_code,
+        user_message,
+        history,
+        scenario,
+        learner_level,
+        previously_explained,
+    ):
+        corrected = user_message.replace("I has", "I have")
         corrections = []
-        match = (
-            re.search(r"\bi has\b", user_message, flags=re.IGNORECASE)
-            if language_code == "en"
-            else None
-        )
-        if match:
-            original = match.group(0)
+        if corrected != user_message:
             corrections.append(
                 {
-                    "original": original,
-                    "corrected": "I have",
-                    "explanation": "Use 'have' with 'I'.",
+                    "original": "I has",
+                    "correct": "I have",
+                    "rule_id": "present_simple_s",
                 }
             )
-
-        if corrections:
-            response = (
-                "Good effort! In English, say "
-                f"'{corrections[0]['corrected']}'. "
-                "Can you try another sentence using the same structure?"
-            )
-        else:
-            responses = {
-                "ru": (
-                    "Хорошее начало! Давайте потренируем русский. "
-                    "Напишите ещё одно предложение о своём дне."
-                ),
-                "en": (
-                    "Thanks for your message! Let's practise English. "
-                    "Could you add one more sentence about your day?"
-                ),
-                "it": (
-                    "Ottimo! Continuiamo a praticare l'italiano. "
-                    "Scrivi un'altra frase sulla tua giornata."
-                ),
-            }
-            response = responses[language_code]
-        return {"message": response, "corrections": corrections}
+        return {
+            "corrected": corrected,
+            "reply": "Thanks for your message! Let's practise English. "
+            "Could you add one more sentence about your day?",
+            "corrections": select_explanations(
+                corrections,
+                learner_level=learner_level,
+                previously_explained=previously_explained,
+                user_message=user_message,
+                target_rule_ids=getattr(scenario, "target_rules", ()),
+            ),
+        }
 
 
 class OllamaTutor:
-    def reply(self, *, language_code, user_message, history, scenario):
-        language_names = {"ru": "Russian", "en": "English", "it": "Italian"}
-        scenario_context = (
-            f" Practice scenario: {scenario.title}. "
-            f"{getattr(scenario, 'description', None) or getattr(scenario, 'goal', '')}"
-            if scenario
-            else ""
+    RESPONSE_SCHEMA = {
+        "type": "object",
+        "properties": {
+            "corrected": {"type": "string"},
+            "corrections": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "original": {"type": "string"},
+                        "correct": {"type": "string"},
+                        "rule_id": {"type": "string"},
+                    },
+                    "required": ["original", "correct", "rule_id"],
+                    "additionalProperties": False,
+                },
+            },
+            "reply": {"type": "string"},
+        },
+        "required": ["corrected", "corrections", "reply"],
+        "additionalProperties": False,
+    }
+
+    def reply(
+        self,
+        *,
+        language_code,
+        user_message,
+        history,
+        scenario,
+        learner_level,
+        previously_explained,
+    ):
+        try:
+            catalog = get_rule_catalog()
+            rule_descriptions = [
+                {
+                    "rule_id": rule["rule_id"],
+                    "name": rule["name"],
+                    "category": rule["category"],
+                    "levels": rule["levels"],
+                }
+                for rule in catalog.values()
+            ]
+        except RuleCatalogError as exc:
+            raise AIServiceError(str(exc)) from exc
+
+        scenario_context = ""
+        if scenario:
+            scenario_context = (
+                f"\nPractice scenario: {scenario.title}. "
+                f"{getattr(scenario, 'description', None) or getattr(scenario, 'goal', '')}"
+            )
+        target_rule_ids = getattr(scenario, "target_rules", ()) if scenario else ()
+        if isinstance(target_rule_ids, (list, tuple, set)):
+            scenario_context += (
+                "\nScenario target rule IDs (prioritize these explanations): "
+                + ", ".join(str(rule_id) for rule_id in target_rule_ids)
+            )
+        system_prompt = (
+            "You are a supportive English conversation partner. Correct every "
+            "grammar, vocabulary, and spelling error in the learner's latest "
+            "message, making only minimal changes. Do not decide which errors to "
+            "explain. Return one JSON object with exactly these keys in this order: "
+            "'corrected', 'corrections', 'reply'. 'corrected' is the complete "
+            "corrected learner message, or an exact copy if there are no errors. "
+            "'corrections' contains every detected error as objects with string "
+            "fields 'original', 'correct', and 'rule_id'. Use only rule_id values "
+            "from the supplied catalog; use 'other' if no rule fits. 'reply' is a "
+            "natural continuation of the conversation and must not mention or "
+            "explain corrections. The learner's CEFR level is "
+            f"{learner_level or 'unknown'}. Rule catalog: "
+            f"{json.dumps(rule_descriptions, ensure_ascii=False, separators=(',', ':'))}"
+            + scenario_context
         )
-        messages = [
-            {
-                "role": "system",
-                "content": (
-                    "You are a supportive language tutor. Reply in "
-                    f"{language_names[language_code]}. Briefly correct important "
-                    "learner errors. Return only JSON with keys 'message' and "
-                    "'corrections'. The corrections key must be an array of objects "
-                    "with original, corrected, and explanation fields."
-                    + scenario_context
-                ),
-            }
-        ]
+        messages = [{"role": "system", "content": system_prompt}]
         messages.extend(
             {"role": item["role"], "content": item["content"]}
             for item in history[-12:]
@@ -86,7 +134,7 @@ class OllamaTutor:
                 "model": settings.LOCAL_AI_MODEL,
                 "messages": messages,
                 "stream": False,
-                "format": "json",
+                "format": self.RESPONSE_SCHEMA,
             }
         ).encode("utf-8")
         request = Request(
@@ -106,22 +154,62 @@ class OllamaTutor:
 
         if not isinstance(result, dict):
             raise AIServiceError("The local AI response must be a JSON object.")
-        message = result.get("message")
-        corrections = result.get("corrections", [])
-        if not isinstance(message, str) or not message.strip():
-            raise AIServiceError("The local AI response is missing its message.")
-        if not isinstance(corrections, list):
-            raise AIServiceError("The local AI response has invalid corrections.")
-        if any(
-            not isinstance(item, dict)
-            or any(
-                not isinstance(item.get(field), str)
-                for field in ("original", "corrected", "explanation")
+        if set(result) != {"corrected", "corrections", "reply"}:
+            raise AIServiceError(
+                "The local AI response must contain exactly corrected, corrections, and reply."
             )
-            for item in corrections
+        corrected = result.get("corrected")
+        reply = result.get("reply")
+        raw_corrections = result.get("corrections")
+        if (
+            not isinstance(corrected, str)
+            or not corrected.strip()
+            or not isinstance(reply, str)
+            or not reply.strip()
+            or not isinstance(raw_corrections, list)
         ):
-            raise AIServiceError("The local AI response has invalid correction details.")
-        return {"message": message.strip(), "corrections": corrections}
+            raise AIServiceError(
+                "The local AI response must include corrected, corrections, and reply."
+            )
+
+        known_rule_ids = set(catalog)
+        corrections = []
+        for item in raw_corrections:
+            if (
+                not isinstance(item, dict)
+                or set(item) != {"original", "correct", "rule_id"}
+                or not isinstance(item.get("original"), str)
+                or not item["original"].strip()
+                or item["original"].casefold() not in user_message.casefold()
+                or not isinstance(item.get("correct"), str)
+                or not item["correct"].strip()
+                or not isinstance(item.get("rule_id"), str)
+            ):
+                raise AIServiceError("The local AI response has invalid correction details.")
+            rule_id = item["rule_id"]
+            corrections.append(
+                {
+                    "original": item["original"],
+                    "correct": item["correct"],
+                    "rule_id": rule_id if rule_id in known_rule_ids else "other",
+                }
+            )
+        if not corrections and corrected != user_message:
+            raise AIServiceError(
+                "The local AI changed the learner message without reporting a correction."
+            )
+
+        return {
+            "corrected": corrected,
+            "reply": reply.strip(),
+            "corrections": select_explanations(
+                corrections,
+                learner_level=learner_level,
+                previously_explained=previously_explained,
+                user_message=user_message,
+                target_rule_ids=target_rule_ids,
+            ),
+        }
 
 
 def get_tutor():

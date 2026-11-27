@@ -82,6 +82,18 @@ class Command(BaseCommand):
                 PRIMARY KEY (attempt_id, item_id)
             )
             """,
+            """
+            CREATE TABLE IF NOT EXISTS user_errors (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                origin TEXT NOT NULL,
+                topic_id INTEGER NULL,
+                rule_id TEXT NOT NULL,
+                original TEXT NOT NULL,
+                corrected TEXT NULL,
+                created_at DATETIME NOT NULL
+            )
+            """,
         )
         with connection.cursor() as cursor:
             for statement in statements:

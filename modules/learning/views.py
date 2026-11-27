@@ -3,7 +3,6 @@ from rest_framework import serializers
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from modules.languages.catalog import LANGUAGE_CODES
 from modules.progress.models import ProgressEvent
 
 from .legacy_models import LegacyExercise, LegacyExerciseAttempt, LegacyScenario
@@ -39,7 +38,9 @@ class ScenarioListView(APIView):
         if connection.vendor == "postgresql":
             language = request.query_params.get("language")
             if language and language != "en":
-                return Response([])
+                raise serializers.ValidationError(
+                    {"language": "Only English is currently supported."}
+                )
             scenarios = LegacyScenario.objects.all()
             return Response(
                 [
@@ -62,14 +63,14 @@ class ScenarioListView(APIView):
                 ]
             )
 
-        scenarios = Scenario.objects.prefetch_related("exercises").all()
+        scenarios = Scenario.objects.prefetch_related("exercises").filter(
+            language_code="en"
+        )
         language = request.query_params.get("language")
-        if language:
-            if language not in LANGUAGE_CODES:
-                raise serializers.ValidationError(
-                    {"language": "Choose one of: ru, en, it."}
-                )
-            scenarios = scenarios.filter(language_code=language)
+        if language and language != "en":
+            raise serializers.ValidationError(
+                {"language": "Only English is currently supported."}
+            )
         return Response(ScenarioSerializer(scenarios, many=True).data)
 
 
@@ -98,6 +99,7 @@ class ExerciseListView(APIView):
             )
 
         exercises = Exercise.objects.select_related("scenario").all()
+        exercises = exercises.filter(scenario__language_code="en")
         scenario_id = request.query_params.get("scenario")
         if scenario_id:
             if not scenario_id.isdecimal():

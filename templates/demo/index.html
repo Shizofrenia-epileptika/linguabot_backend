@@ -132,9 +132,9 @@
   </header>
   <main>
     <section class="hero">
-      <div class="eyebrow">Языки · практика · прогресс</div>
+      <div class="eyebrow">Английский · практика · прогресс</div>
       <h1>Учитесь говорить увереннее</h1>
-      <p>Выберите язык, пройдите короткое тестирование, выполните упражнение и попробуйте чат с локальным помощником.</p>
+      <p>Пройдите короткое тестирование, выполните упражнение и попробуйте чат с локальным помощником.</p>
     </section>
 
     <div id="toast" class="notice hidden"></div>
@@ -156,15 +156,6 @@
         <h2>Ваш профиль</h2>
         <p id="profile" class="muted"></p>
         <button id="logout" class="secondary" type="button">Выйти</button>
-      </section>
-
-      <section id="language-card" class="card hidden">
-        <h2>Изучаемый язык</h2>
-        <div class="row">
-          <label>Выберите язык<select id="language"></select></label>
-          <button id="save-language" type="button">Сохранить</button>
-        </div>
-        <p id="language-status" class="hint">Каталог языков загружается…</p>
       </section>
 
       <section id="progress-card" class="card hidden">
@@ -241,7 +232,7 @@
     function showAccount(isSignedIn) {
       $("auth-card").classList.toggle("hidden", isSignedIn);
       $("account-card").classList.toggle("hidden", !isSignedIn);
-      ["language-card", "progress-card", "scenarios-card", "test-card", "chat-card"]
+      ["progress-card", "scenarios-card", "test-card", "chat-card"]
         .forEach((id) => $(id).classList.toggle("hidden", !isSignedIn));
     }
 
@@ -259,24 +250,11 @@
     }
 
     async function loadDashboard() {
-      const [languages, selected] = await Promise.all([
-        api("/api/v1/languages/"),
-        api("/api/v1/users/me/language/"),
-      ]);
-      $("language").replaceChildren(...languages.map((item) => {
-        const option = document.createElement("option");
-        option.value = item.code;
-        option.textContent = `${item.native_name} · ${item.name}`;
-        return option;
-      }));
-      if (selected.language) $("language").value = selected.language;
-      $("language-status").textContent = "Выбор сохраняется в профиле.";
       await Promise.all([loadScenarios(), loadProgress()]);
     }
 
     async function loadScenarios() {
-      const language = $("language").value || "en";
-      scenariosCache = await api(`/api/v1/scenarios/?language=${encodeURIComponent(language)}`);
+      scenariosCache = await api("/api/v1/scenarios/?language=en");
       const root = $("scenarios");
       const chatSelect = $("chat-scenario");
       root.replaceChildren();
@@ -373,7 +351,7 @@
 
     async function ensureChatSession() {
       if (activeSession) return activeSession;
-      const body = { language: $("language").value || "en" };
+      const body = {};
       if ($("chat-scenario").value) body.scenario_id = Number($("chat-scenario").value);
       activeSession = await api("/api/v1/chat/sessions/", {
         method: "POST",
@@ -405,18 +383,6 @@
       activeSession = null;
       localStorage.removeItem(tokenKey);
       showAccount(false);
-    });
-
-    $("save-language").addEventListener("click", async () => {
-      try {
-        await api("/api/v1/users/me/language/", {
-          method: "PUT",
-          body: JSON.stringify({ language: $("language").value }),
-        });
-        activeSession = null;
-        await loadScenarios();
-        notify("Язык обучения сохранён.");
-      } catch (error) { notify(error.message, "error"); }
     });
 
     $("refresh-progress").addEventListener("click", () => loadProgress().catch((error) => notify(error.message, "error")));
@@ -493,9 +459,6 @@
 
     async function initialize() {
       try {
-        await api("/api/v1/languages/").then((languages) => {
-          $("language").replaceChildren(...languages.map((item) => new Option(`${item.native_name} · ${item.name}`, item.code)));
-        });
         if (accessToken) {
           try {
             const profile = await api("/api/v1/users/me/");

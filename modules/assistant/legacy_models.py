@@ -45,3 +45,19 @@ class LegacyChatMessage(models.Model):
         managed = False
         db_table = "chat_messages"
         ordering = ("created_at", "id")
+
+
+class LegacyUserError(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    user_id = models.BigIntegerField()
+    origin = models.TextField()
+    topic_id = models.BigIntegerField(null=True, blank=True)
+    rule_id = models.TextField()
+    original = models.TextField()
+    corrected = models.TextField(null=True, blank=True)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        managed = False
+        db_table = "user_errors"
+        ordering = ("created_at", "id")

@@ -8,7 +8,8 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from modules.assistant.models import ChatSession
+from modules.assistant.models import ChatSession, ChatUserErrorMetadata
+from modules.assistant.legacy_models import LegacyUserError
 from modules.learning.models import Exercise, Scenario
 from modules.placement_test.models import LevelTestItem
 from modules.progress.models import ProgressEvent
@@ -32,10 +33,25 @@ class UserApiTests(TestCase):
                 )
                 """
             )
+            cursor.execute(
+                """
+                CREATE TABLE user_errors (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    origin TEXT NOT NULL,
+                    topic_id INTEGER NULL,
+                    rule_id TEXT NOT NULL,
+                    original TEXT NOT NULL,
+                    corrected TEXT NULL,
+                    created_at DATETIME NOT NULL
+                )
+                """
+            )
 
     @classmethod
     def tearDownClass(cls):
         with connection.cursor() as cursor:
+            cursor.execute("DROP TABLE user_errors")
             cursor.execute("DROP TABLE users")
         super().tearDownClass()
 
@@ -99,7 +115,7 @@ class UserApiTests(TestCase):
 
         languages = client.get("/api/v1/languages/")
         self.assertEqual(languages.status_code, 200)
-        self.assertEqual({item["code"] for item in languages.data}, {"ru", "en", "it"})
+        self.assertEqual({item["code"] for item in languages.data}, {"en"})
 
         selection = client.put(
             "/api/v1/users/me/language/",
@@ -107,6 +123,12 @@ class UserApiTests(TestCase):
             format="json",
         )
         self.assertEqual(selection.data["language"], "en")
+        unsupported_language = client.put(
+            "/api/v1/users/me/language/",
+            {"language": "it"},
+            format="json",
+        )
+        self.assertEqual(unsupported_language.status_code, 400)
 
         scenario = Scenario.objects.create(
             language_code="en",
@@ -124,6 +146,8 @@ class UserApiTests(TestCase):
         scenarios = client.get("/api/v1/scenarios/?language=en")
         self.assertEqual(scenarios.status_code, 200)
         self.assertEqual(len(scenarios.data), 1)
+        unsupported_scenarios = client.get("/api/v1/scenarios/?language=it")
+        self.assertEqual(unsupported_scenarios.status_code, 400)
 
         answer = client.post(
             f"/api/v1/exercises/{exercise.pk}/submit/",
@@ -132,12 +156,20 @@ class UserApiTests(TestCase):
         )
         self.assertTrue(answer.data["is_correct"])
 
+        unsupported_session = client.post(
+            "/api/v1/chat/sessions/",
+            {"language": "it", "scenario_id": scenario.pk},
+            format="json",
+        )
+        self.assertEqual(unsupported_session.status_code, 400)
+
         session_response = client.post(
             "/api/v1/chat/sessions/",
-            {"language": "en", "scenario_id": scenario.pk},
+            {"scenario_id": scenario.pk},
             format="json",
         )
         self.assertEqual(session_response.status_code, 201)
+        self.assertEqual(session_response.data["language"], "en")
         session = ChatSession.objects.get(pk=session_response.data["id"])
         message_response = client.post(
             f"/api/v1/chat/sessions/{session.pk}/messages/",
@@ -149,13 +181,38 @@ class UserApiTests(TestCase):
             message_response.data["assistant_message"]["corrections"][0]["corrected"],
             "I have",
         )
+        self.assertTrue(
+            message_response.data["assistant_message"]["corrections"][0]["explained"]
+        )
+        self.assertEqual(
+            LegacyUserError.objects.filter(user_id=user.pk, origin="chat").count(),
+            1,
+        )
+        self.assertTrue(
+            ChatUserErrorMetadata.objects.get(session_id=session.pk).explained_in_chat
+        )
+        repeated_response = client.post(
+            f"/api/v1/chat/sessions/{session.pk}/messages/",
+            {"content": "I has a book."},
+            format="json",
+        )
+        self.assertEqual(repeated_response.status_code, 201)
+        self.assertFalse(
+            repeated_response.data["assistant_message"]["corrections"][0]["explained"]
+        )
         history = client.get(f"/api/v1/chat/sessions/{session.pk}/messages/")
-        self.assertEqual(len(history.data), 2)
+        self.assertEqual(len(history.data), 4)
+        self.assertEqual(history.data[1]["corrected"], "I have a book.")
+        summary = client.get(f"/api/v1/chat/sessions/{session.pk}/summary/")
+        self.assertEqual(summary.status_code, 200)
+        self.assertEqual(summary.data["total_turns"], 2)
+        self.assertEqual(summary.data["error_free_turns"], 0)
+        self.assertEqual(summary.data["errors"][0]["count"], 2)
 
         progress = client.get("/api/v1/progress/")
-        self.assertEqual(progress.data["completed_activities"], 2)
+        self.assertEqual(progress.data["completed_activities"], 3)
         self.assertEqual(progress.data["score"], 1)
-        self.assertEqual(ProgressEvent.objects.filter(user_id=user.pk).count(), 2)
+        self.assertEqual(ProgressEvent.objects.filter(user_id=user.pk).count(), 3)
 
     def test_placement_test_saves_result_and_progress_in_demo_database(self):
         call_command("setup_demo", verbosity=0)

@@ -37,24 +37,28 @@ Demo account: `demo@linguabot.local` / `LinguabotDemo2026!`. Demo seed commands 
 ## What can be demonstrated
 
 1. Sign in with the local demo account or register another account.
-2. Select English to use the scenarios and exercises included in the restored backup.
+2. Use the English scenarios and exercises included in the restored backup.
 3. Browse the sample A1 scenario and submit an exercise; its result is recorded.
 4. Load and submit the 40-question English placement test from the backup; the API records answers and updates the profile level.
 5. Send a message to the local tutor and view the persisted conversation and any correction.
 6. Refresh the progress card to see activity totals.
 
-The built-in tutor is deterministic demonstration logic, not a trained language model. To connect an already-running local Ollama server, set `LOCAL_AI_PROVIDER=ollama`, `LOCAL_AI_BASE_URL` and `LOCAL_AI_MODEL` in the process environment. The adapter sends requests to Ollama's local `/api/chat` endpoint and returns an explicit service error if Ollama is unavailable; it does not silently substitute the demo response. Ollama integration has not been validated against a running model in this workspace.
+The built-in tutor is deterministic demonstration logic, not a trained language model. To connect an already-running local Ollama server, set `LOCAL_AI_PROVIDER=ollama`, `LOCAL_AI_BASE_URL` and `LOCAL_AI_MODEL` in the process environment. The adapter sends one request to Ollama's local `/api/chat` endpoint and requires the `corrected`, `corrections`, and `reply` response contract. Ollama integration has not been validated against a running model in this workspace.
+
+The current 95-rule catalog is packaged at `modules/assistant/grammar_rules.json`. Rules were confirmed human-reviewed and marked accordingly in the packaged catalog. The backend decides which catalog-backed grammar corrections to explain: A1–A2 get at most one Russian explanation per turn; B1–B2 get at most two English explanations. Vocabulary, spelling, `dependent_preposition`, `other`, and rules unavailable at the learner's level are not explained. A rule already explained in the same conversation does not use another explanation slot.
+
+The restored scenario schema stores target grammar as free text (`target_grammar_ru`), not as rule IDs. Scenario-specific priority is applied only when structured `target_rules` are available; with the current backup, the selection falls back to the configured high-priority errors and then sentence order.
 
 ## Restored PostgreSQL schema
 
-The project loads `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` and `POSTGRES_PORT` from `.env`. Legacy user and placement-test models map to the restored schema. The models for existing learning content, exercise attempts, and chat history are unmanaged and map directly to the existing PostgreSQL tables. New Django-owned tables store selected language and progress events.
+The project loads `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` and `POSTGRES_PORT` from `.env`. Legacy user and placement-test models map to the restored schema. The models for existing learning content, exercise attempts, and chat history are unmanaged and map directly to the existing PostgreSQL tables. New Django-owned tables store progress events. English is currently the only supported study language; the existing language preference table remains unused for compatibility.
 
 Verified facts from the restored database:
 
 - PostgreSQL 18 is responding on `127.0.0.1:5432`.
 - The existing database is `linguabot_local`; a database named `postgres_local` was not present when inspected.
 - The `cefr_level` enum exists with values A1, A2, B1, B2, C1 and C2.
-- `users` is empty and enforces a unique email address.
+- `users` enforces a unique email address; the local walkthrough account is present.
 - The backup contains 40 level-test items across A1–B2, 12 English-learning scenarios and 120 exercises.
 - The schema does not record a language code for each scenario or exercise. The existing learning content is therefore exposed as English learning; the Russian/Italian sample courses are available only in the isolated demo mode.
 
@@ -73,16 +77,17 @@ All current routes are under `/api/v1/`. Protected endpoints require `Authorizat
 | `POST` | `/api/v1/auth/token/refresh/` | Refresh the access token |
 | `GET`, `PATCH` | `/api/v1/users/me/` | Read or update the current user's email |
 | `GET` | `/api/v1/users/me/placement-test-attempts/` | Read placement-test history |
-| `GET`, `PUT` | `/api/v1/users/me/language/` | Read or save the selected learning language |
-| `GET` | `/api/v1/languages/` | List Russian, English and Italian |
+| `GET`, `PUT` | `/api/v1/users/me/language/` | Return fixed `en`; legacy route accepts only `en` |
+| `GET` | `/api/v1/languages/` | List currently supported languages (English only) |
 | `GET` | `/api/v1/placement-test/questions/` | Read placement questions and choices, not correct answers |
 | `POST` | `/api/v1/placement-test/submit/` | Submit every answer, save the attempt and update the user's level |
-| `GET` | `/api/v1/scenarios/?language=en` | Browse practice scenarios and their exercises |
+| `GET` | `/api/v1/scenarios/` | Browse English practice scenarios and exercises |
 | `GET` | `/api/v1/exercises/?scenario=1` | List exercises, optionally filtered by scenario |
 | `POST` | `/api/v1/exercises/<id>/submit/` | Check and record one exercise answer |
-| `POST` | `/api/v1/chat/sessions/` | Start a chat, optionally with a language and scenario |
+| `POST` | `/api/v1/chat/sessions/` | Start an English chat, optionally with a scenario |
 | `GET` | `/api/v1/chat/sessions/` | List the current user's chat sessions |
 | `GET`, `POST` | `/api/v1/chat/sessions/<id>/messages/` | Read chat history or send a message |
+| `GET` | `/api/v1/chat/sessions/<id>/summary/` | Summarize all recorded corrections by rule for a chat |
 | `GET` | `/api/v1/progress/` | Read activity and score totals |
 | `GET` | `/api/v1/health/` | Check application/database readiness |
 
@@ -101,7 +106,7 @@ The complete placement submission must include one answer per question currently
 Chat-session request:
 
 ```json
-{"language": "en", "scenario_id": 1}
+{"scenario_id": 1}
 ```
 
 Chat-message request:
@@ -110,14 +115,14 @@ Chat-message request:
 {"content": "I has a book."}
 ```
 
-The response contains the assistant message and a `corrections` array. The demo provider returns a fixed, local response and one illustrative English correction; the Ollama provider uses the configured local model.
+The assistant response includes the complete corrected learner message, every detected correction (`original`, `correct`, `rule_id`), the backend's `explained` decision and trusted explanation text when eligible, plus a separate conversational `content` reply. All errors are recorded in the existing PostgreSQL `user_errors` table; the new metadata table stores the chat session, turn number, and whether an explanation was shown. The summary endpoint groups those errors by rule. The demo provider is deterministic and is only suitable for a walkthrough; the Ollama provider uses the configured local model.
 
 ## Project structure
 
 ```text
 config/                     Django settings, root URLs, WSGI/ASGI
 modules/users/              registration, JWT, profile and test history
-modules/languages/          language catalogue and user preference
+modules/languages/          English-only catalogue and compatibility endpoint
 modules/placement_test/      CEFR test, scoring and sample-question setup
 modules/learning/            scenarios, exercises and attempts
 modules/assistant/           chat history and local model adapter
