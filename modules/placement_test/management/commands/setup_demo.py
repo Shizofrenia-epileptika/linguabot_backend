@@ -32,10 +32,10 @@ class Command(BaseCommand):
     def _create_legacy_tables():
         statements = (
             """
-            CREATE TABLE IF NOT EXISTS "Users" (
+            CREATE TABLE IF NOT EXISTS users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 email TEXT NOT NULL,
-                password TEXT NOT NULL,
+                password_hash TEXT NOT NULL,
                 current_lvl TEXT NULL,
                 created_at DATETIME NOT NULL
             )
@@ -44,8 +44,7 @@ class Command(BaseCommand):
             CREATE TABLE IF NOT EXISTS data_sources (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT NOT NULL,
-                license_name TEXT NULL,
-                retrieved_date DATE NOT NULL
+                url TEXT NULL
             )
             """,
             """
@@ -54,11 +53,13 @@ class Command(BaseCommand):
                 level TEXT NOT NULL,
                 skill TEXT NOT NULL,
                 question_type TEXT NOT NULL,
+                context TEXT NULL,
                 prompt TEXT NOT NULL,
                 options TEXT NOT NULL,
                 correct_answer TEXT NOT NULL,
-                source_id INTEGER NOT NULL,
-                origin TEXT NOT NULL
+                source_id INTEGER NULL,
+                origin TEXT NOT NULL,
+                human_reviewed INTEGER NOT NULL DEFAULT 0
             )
             """,
             """
@@ -66,17 +67,18 @@ class Command(BaseCommand):
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 user_id INTEGER NOT NULL,
                 started_at DATETIME NOT NULL,
-                finished_at DATETIME NOT NULL,
-                result_level TEXT NOT NULL
+                finished_at DATETIME NULL,
+                result_level TEXT NULL,
+                score INTEGER NULL
             )
             """,
             """
             CREATE TABLE IF NOT EXISTS level_test_answers (
                 attempt_id INTEGER NOT NULL,
                 item_id INTEGER NOT NULL,
-                answer TEXT NOT NULL,
+                answer TEXT NULL,
                 is_correct INTEGER NOT NULL,
-                response_time_ms INTEGER NOT NULL,
+                response_time_ms INTEGER NULL,
                 PRIMARY KEY (attempt_id, item_id)
             )
             """,

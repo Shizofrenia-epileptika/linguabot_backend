@@ -17,7 +17,7 @@ from .services import answers_match, calculate_result
 
 class PlacementQuestionsView(APIView):
     def get(self, request):
-        items = LevelTestItem.objects.order_by("level", "id")
+        items = list(LevelTestItem.objects.order_by("level", "id"))
         return Response(
             [
                 {
@@ -25,8 +25,9 @@ class PlacementQuestionsView(APIView):
                     "level": item.level,
                     "skill": item.skill,
                     "question_type": item.question_type,
+                    "context": item.context,
                     "prompt": item.prompt,
-                    "options": item.options,
+                    "options": item.options or [],
                 }
                 for item in items
             ]
@@ -65,10 +66,13 @@ class SubmitPlacementTestView(APIView):
             for answer in answers
         ]
         result = calculate_result(
-            (item.level, is_correct) for item, _, is_correct, _ in evaluated
+            ((item.level, is_correct) for item, _, is_correct, _ in evaluated),
+            levels=tuple(
+                level for level in ("A1", "A2", "B1", "B2", "C1", "C2")
+                if any(item.level == level for item, _, _, _ in evaluated)
+            ),
         )
         finished_at = timezone.now()
-        stored_timestamp = timezone.make_naive(finished_at)
 
         with transaction.atomic():
             with connection.cursor() as cursor:
@@ -84,12 +88,16 @@ class SubmitPlacementTestView(APIView):
                     """,
                     [
                         request.user.pk,
-                        stored_timestamp,
-                        stored_timestamp,
+                        finished_at,
+                        finished_at,
                         result["result_level"],
                     ],
                 )
                 attempt_id = cursor.fetchone()[0]
+                cursor.execute(
+                    f"UPDATE {schema_prefix}level_test_attempts SET score = %s WHERE id = %s",
+                    [result["correct"], attempt_id],
+                )
                 cursor.executemany(
                     f"""
                     INSERT INTO {schema_prefix}level_test_answers

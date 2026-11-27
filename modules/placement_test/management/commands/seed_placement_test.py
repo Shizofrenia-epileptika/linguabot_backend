@@ -1,5 +1,4 @@
 import json
-from datetime import date
 
 from django.core.management.base import BaseCommand
 from django.db import connection, transaction
@@ -38,8 +37,7 @@ class Command(BaseCommand):
         if source is None:
             source = DataSource.objects.create(
                 name="Linguabot original placement questions",
-                license_name="Original content",
-                retrieved_date=date.today(),
+                url="urn:linguabot:original-placement-questions",
             )
 
         created = 0
@@ -59,9 +57,9 @@ class Command(BaseCommand):
                     cursor.execute(
                         f"""
                         INSERT INTO {schema_prefix}level_test_items
-                            (level, skill, question_type, prompt, options,
+                            (level, skill, question_type, context, prompt, options,
                              correct_answer, source_id, origin)
-                        VALUES ({level_placeholder}, %s, %s, %s, {json_placeholder},
+                        VALUES ({level_placeholder}, %s, %s, NULL, %s, {json_placeholder},
                                 {json_placeholder}, %s, %s)
                         """,
                         [

@@ -5,7 +5,7 @@ from django.utils import timezone
 class User(models.Model):
     id = models.BigAutoField(primary_key=True)
     email = models.TextField()
-    password = models.TextField()
+    password = models.TextField(db_column="password_hash")
     current_lvl = models.CharField(max_length=2, null=True, blank=True)
     created_at = models.DateTimeField(default=timezone.now)
 
@@ -29,4 +29,4 @@ class User(models.Model):
 
     class Meta:
         managed = False
-        db_table = "Users"
+        db_table = "users"

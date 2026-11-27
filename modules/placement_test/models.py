@@ -4,8 +4,7 @@ from django.db import models
 class DataSource(models.Model):
     id = models.BigAutoField(primary_key=True)
     name = models.TextField()
-    license_name = models.TextField(null=True, blank=True)
-    retrieved_date = models.DateField()
+    url = models.TextField(null=True, blank=True)
 
     class Meta:
         managed = False
@@ -17,11 +16,13 @@ class LevelTestItem(models.Model):
     level = models.CharField(max_length=2)
     skill = models.TextField()
     question_type = models.TextField()
+    context = models.TextField(null=True, blank=True)
     prompt = models.TextField()
     options = models.JSONField()
     correct_answer = models.JSONField()
-    source_id = models.BigIntegerField()
+    source_id = models.BigIntegerField(null=True, blank=True)
     origin = models.TextField()
+    human_reviewed = models.BooleanField(default=False)
 
     class Meta:
         managed = False
@@ -32,8 +33,9 @@ class LevelTestAttempt(models.Model):
     id = models.BigAutoField(primary_key=True)
     user_id = models.BigIntegerField()
     started_at = models.DateTimeField()
-    finished_at = models.DateTimeField()
-    result_level = models.CharField(max_length=2)
+    finished_at = models.DateTimeField(null=True, blank=True)
+    result_level = models.CharField(max_length=2, null=True, blank=True)
+    score = models.IntegerField(null=True, blank=True)
 
     class Meta:
         managed = False
@@ -44,9 +46,9 @@ class LevelTestAnswer(models.Model):
     pk = models.CompositePrimaryKey("attempt_id", "item_id")
     attempt_id = models.BigIntegerField()
     item_id = models.BigIntegerField()
-    answer = models.JSONField()
+    answer = models.JSONField(null=True, blank=True)
     is_correct = models.BooleanField()
-    response_time_ms = models.IntegerField()
+    response_time_ms = models.IntegerField(null=True, blank=True)
 
     class Meta:
         managed = False
