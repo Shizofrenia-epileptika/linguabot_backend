@@ -7,3 +7,4 @@ DATABASES = {
     }
 }
 DEMO_MODE = True
+LOCAL_AI_PROVIDER = "demo"

@@ -20,7 +20,7 @@ def _legacy_exercise_options(exercise):
 
 
 def _exercise_representation(exercise, *, legacy):
-    return {
+    result = {
         "id": exercise.pk,
         "skill": exercise.task_type if legacy else exercise.skill,
         "task_type": exercise.task_type if legacy else exercise.skill,
@@ -31,6 +31,23 @@ def _exercise_representation(exercise, *, legacy):
             else exercise.options
         ),
     }
+    if legacy:
+        result.update(
+            {
+                "topic_id": exercise.topic_id,
+                "level": exercise.level,
+                "purpose": exercise.purpose,
+            }
+        )
+    else:
+        result.update(
+            {
+                "scenario_id": exercise.scenario_id,
+                "level": exercise.scenario.level,
+                "purpose": "practice",
+            }
+        )
+    return result
 
 
 class ScenarioListView(APIView):
@@ -46,12 +63,17 @@ class ScenarioListView(APIView):
                 [
                     {
                         "id": scenario.pk,
+                        "slug": scenario.slug,
+                        "topic_id": scenario.topic_id,
                         "language_code": "en",
                         "level": scenario.level,
                         "title": scenario.title,
                         "description": scenario.goal,
+                        "goal": scenario.goal,
                         "bot_role": scenario.bot_role,
                         "opening_line": scenario.opening_line,
+                        "target_grammar": scenario.target_grammar_ru,
+                        "conversation_topics": scenario.conversation_topics,
                         "exercises": [
                             _exercise_representation(exercise, legacy=True)
                             for exercise in LegacyExercise.objects.filter(

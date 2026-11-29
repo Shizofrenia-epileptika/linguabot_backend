@@ -1,0 +1,2210 @@
+[
+  {
+    "topic_id": "a1_t1",
+    "level": "A1",
+    "order": 1,
+    "title": "Знакомство",
+    "title_en": "Meeting people",
+    "explanation_language": "ru",
+    "intro": "Научитесь представляться: говорить, как вас зовут, откуда вы, сколько вам лет и чем вы занимаетесь.",
+    "vocabulary": [
+      {
+        "word_id": "w_a1_t1_01",
+        "word": "name",
+        "ipa": "/neɪm/",
+        "pos": "noun",
+        "translation_ru": "имя",
+        "example_en": "My name is Anna.",
+        "example_ru": "Меня зовут Анна."
+      },
+      {
+        "word_id": "w_a1_t1_02",
+        "word": "age",
+        "ipa": "/eɪdʒ/",
+        "pos": "noun",
+        "translation_ru": "возраст",
+        "example_en": "I am the same age as my brother.",
+        "example_ru": "Я одного возраста с братом."
+      },
+      {
+        "word_id": "w_a1_t1_03",
+        "word": "country",
+        "ipa": "/ˈkʌntri/",
+        "pos": "noun",
+        "translation_ru": "страна",
+        "example_en": "Russia is a big country.",
+        "example_ru": "Россия — большая страна."
+      },
+      {
+        "word_id": "w_a1_t1_04",
+        "word": "city",
+        "ipa": "/ˈsɪti/",
+        "pos": "noun",
+        "translation_ru": "город",
+        "example_en": "I am from a small city.",
+        "example_ru": "Я из маленького города."
+      },
+      {
+        "word_id": "w_a1_t1_05",
+        "word": "student",
+        "ipa": "/ˈstjuːdənt/",
+        "pos": "noun",
+        "translation_ru": "студент",
+        "example_en": "She is a student.",
+        "example_ru": "Она студентка."
+      },
+      {
+        "word_id": "w_a1_t1_06",
+        "word": "friend",
+        "ipa": "/frend/",
+        "pos": "noun",
+        "translation_ru": "друг, подруга",
+        "example_en": "Tom is my friend.",
+        "example_ru": "Том — мой друг."
+      },
+      {
+        "word_id": "w_a1_t1_07",
+        "word": "from",
+        "ipa": "/frɒm/",
+        "pos": "preposition",
+        "translation_ru": "из, от",
+        "example_en": "Where are you from?",
+        "example_ru": "Откуда ты?"
+      },
+      {
+        "word_id": "w_a1_t1_08",
+        "word": "job",
+        "ipa": "/dʒɒb/",
+        "pos": "noun",
+        "translation_ru": "работа",
+        "example_en": "What is your job?",
+        "example_ru": "Кем ты работаешь?"
+      },
+      {
+        "word_id": "w_a1_t1_09",
+        "word": "teacher",
+        "ipa": "/ˈtiːtʃə/",
+        "pos": "noun",
+        "translation_ru": "учитель",
+        "example_en": "My mother is a teacher.",
+        "example_ru": "Моя мама — учительница."
+      },
+      {
+        "word_id": "w_a1_t1_10",
+        "word": "nice",
+        "ipa": "/naɪs/",
+        "pos": "adjective",
+        "translation_ru": "приятный, милый",
+        "example_en": "Nice to meet you!",
+        "example_ru": "Приятно познакомиться!"
+      },
+      {
+        "word_id": "w_a1_t1_11",
+        "word": "meet",
+        "ipa": "/miːt/",
+        "pos": "verb",
+        "translation_ru": "встречать, знакомиться",
+        "example_en": "I meet my friends on Fridays.",
+        "example_ru": "Я встречаюсь с друзьями по пятницам."
+      },
+      {
+        "word_id": "w_a1_t1_12",
+        "word": "old",
+        "ipa": "/əʊld/",
+        "pos": "adjective",
+        "translation_ru": "старый; (о возрасте) лет",
+        "example_en": "I am twenty years old.",
+        "example_ru": "Мне двадцать лет."
+      }
+    ],
+    "grammar": {
+      "rule_id": "g_a1_be",
+      "title": "Глагол to be (am / is / are)",
+      "rule_text": "Глагол to be («быть») в настоящем времени: I am, he/she/it is, we/you/they are. В английском его нельзя пропускать: «Я студент» — I am a student. Возраст тоже говорим через to be: I am 20 years old.",
+      "formula": "I am · he/she/it is · we/you/they are; отрицание: am/is/are + not; вопрос: Am/Is/Are + подлежащее …?",
+      "examples": [
+        "I am a student.",
+        "She is from Spain.",
+        "We are friends.",
+        "Are you a teacher? — No, I am not."
+      ],
+      "common_mistake": {
+        "wrong": "I student.",
+        "right": "I am a student."
+      }
+    },
+    "mini_check": [
+      {
+        "question": "She ___ my friend. (am / is / are)",
+        "answer": "is"
+      },
+      {
+        "question": "Как сказать «Мне 18 лет»?",
+        "answer": "I am 18 years old."
+      },
+      {
+        "question": "___ you from Moscow?",
+        "answer": "Are"
+      }
+    ],
+    "scenario_id": "dorm_meet_a1",
+    "exercise_ids": [
+      "ex_a1_t1_01",
+      "ex_a1_t1_02",
+      "ex_a1_t1_03",
+      "ex_a1_t1_04",
+      "ex_a1_t1_05",
+      "ex_a1_t1_06",
+      "ex_a1_t1_07",
+      "ex_a1_t1_08",
+      "ex_a1_t1_09",
+      "ex_a1_t1_10",
+      "ex_a1_t1_11",
+      "ex_a1_t1_12",
+      "ex_a1_t1_13",
+      "ex_a1_t1_14",
+      "ex_a1_t1_15"
+    ],
+    "test_pool_ids": [
+      "tq_a1_t1_01",
+      "tq_a1_t1_02",
+      "tq_a1_t1_03",
+      "tq_a1_t1_04",
+      "tq_a1_t1_05",
+      "tq_a1_t1_06",
+      "tq_a1_t1_07",
+      "tq_a1_t1_08",
+      "tq_a1_t1_09",
+      "tq_a1_t1_10",
+      "tq_a1_t1_11",
+      "tq_a1_t1_12",
+      "tq_a1_t1_13",
+      "tq_a1_t1_14",
+      "tq_a1_t1_15"
+    ]
+  },
+  {
+    "topic_id": "a1_t2",
+    "level": "A1",
+    "order": 2,
+    "title": "Семья и дом",
+    "title_en": "Family and home",
+    "explanation_language": "ru",
+    "intro": "Научитесь рассказывать о своей семье и доме: кто у вас есть, где вы живёте и как выглядит ваша комната.",
+    "vocabulary": [
+      {
+        "word_id": "w_a1_t2_01",
+        "word": "mother",
+        "ipa": "/ˈmʌðə/",
+        "pos": "noun",
+        "translation_ru": "мать, мама",
+        "example_en": "My mother is a doctor.",
+        "example_ru": "Моя мама — врач."
+      },
+      {
+        "word_id": "w_a1_t2_02",
+        "word": "father",
+        "ipa": "/ˈfɑːðə/",
+        "pos": "noun",
+        "translation_ru": "отец, папа",
+        "example_en": "My father has got a car.",
+        "example_ru": "У моего папы есть машина."
+      },
+      {
+        "word_id": "w_a1_t2_03",
+        "word": "brother",
+        "ipa": "/ˈbrʌðə/",
+        "pos": "noun",
+        "translation_ru": "брат",
+        "example_en": "I have got one brother.",
+        "example_ru": "У меня один брат."
+      },
+      {
+        "word_id": "w_a1_t2_04",
+        "word": "sister",
+        "ipa": "/ˈsɪstə/",
+        "pos": "noun",
+        "translation_ru": "сестра",
+        "example_en": "Her sister is ten.",
+        "example_ru": "Её сестре десять лет."
+      },
+      {
+        "word_id": "w_a1_t2_05",
+        "word": "family",
+        "ipa": "/ˈfæməli/",
+        "pos": "noun",
+        "translation_ru": "семья",
+        "example_en": "We are a big family.",
+        "example_ru": "У нас большая семья."
+      },
+      {
+        "word_id": "w_a1_t2_06",
+        "word": "room",
+        "ipa": "/ruːm/",
+        "pos": "noun",
+        "translation_ru": "комната",
+        "example_en": "This is my room.",
+        "example_ru": "Это моя комната."
+      },
+      {
+        "word_id": "w_a1_t2_07",
+        "word": "kitchen",
+        "ipa": "/ˈkɪtʃɪn/",
+        "pos": "noun",
+        "translation_ru": "кухня",
+        "example_en": "The kitchen is small.",
+        "example_ru": "Кухня маленькая."
+      },
+      {
+        "word_id": "w_a1_t2_08",
+        "word": "house",
+        "ipa": "/haʊs/",
+        "pos": "noun",
+        "translation_ru": "дом",
+        "example_en": "They have got a house in the country.",
+        "example_ru": "У них есть дом за городом."
+      },
+      {
+        "word_id": "w_a1_t2_09",
+        "word": "flat",
+        "ipa": "/flæt/",
+        "pos": "noun",
+        "translation_ru": "квартира",
+        "example_en": "Our flat is in the centre.",
+        "example_ru": "Наша квартира в центре."
+      },
+      {
+        "word_id": "w_a1_t2_10",
+        "word": "big",
+        "ipa": "/bɪɡ/",
+        "pos": "adjective",
+        "translation_ru": "большой",
+        "example_en": "Their dog is very big.",
+        "example_ru": "Их собака очень большая."
+      },
+      {
+        "word_id": "w_a1_t2_11",
+        "word": "small",
+        "ipa": "/smɔːl/",
+        "pos": "adjective",
+        "translation_ru": "маленький",
+        "example_en": "This flat is small but nice.",
+        "example_ru": "Эта квартира маленькая, но уютная."
+      },
+      {
+        "word_id": "w_a1_t2_12",
+        "word": "photo",
+        "ipa": "/ˈfəʊtəʊ/",
+        "pos": "noun",
+        "translation_ru": "фотография",
+        "example_en": "Look at this photo of my family.",
+        "example_ru": "Посмотри на это фото моей семьи."
+      }
+    ],
+    "grammar": {
+      "rule_id": "g_a1_have_got",
+      "title": "have got / has got, my / your, this / that",
+      "rule_text": "Have got — «у меня есть»: I/you/we/they have got, he/she/it has got. Притяжательные слова стоят перед существительным: my, your, his, her, its, our, their. This — этот (рядом), that — тот (далеко).",
+      "formula": "I/you/we/they have got · he/she/it has got; вопрос: Have/Has + подлежащее + got …?; отрицание: haven't/hasn't got",
+      "examples": [
+        "I have got two sisters.",
+        "She has got a cat.",
+        "This is our kitchen.",
+        "Is that your house?"
+      ],
+      "common_mistake": {
+        "wrong": "She have got a cat.",
+        "right": "She has got a cat."
+      }
+    },
+    "mini_check": [
+      {
+        "question": "He ___ got a brother. (have / has)",
+        "answer": "has"
+      },
+      {
+        "question": "Это мой брат. — ___ is my brother.",
+        "answer": "This"
+      },
+      {
+        "question": "Как сказать «их квартира»?",
+        "answer": "their flat"
+      }
+    ],
+    "scenario_id": "family_photo_a1",
+    "exercise_ids": [
+      "ex_a1_t2_01",
+      "ex_a1_t2_02",
+      "ex_a1_t2_03",
+      "ex_a1_t2_04",
+      "ex_a1_t2_05",
+      "ex_a1_t2_06",
+      "ex_a1_t2_07",
+      "ex_a1_t2_08",
+      "ex_a1_t2_09",
+      "ex_a1_t2_10",
+      "ex_a1_t2_11",
+      "ex_a1_t2_12",
+      "ex_a1_t2_13",
+      "ex_a1_t2_14",
+      "ex_a1_t2_15"
+    ],
+    "test_pool_ids": [
+      "tq_a1_t2_01",
+      "tq_a1_t2_02",
+      "tq_a1_t2_03",
+      "tq_a1_t2_04",
+      "tq_a1_t2_05",
+      "tq_a1_t2_06",
+      "tq_a1_t2_07",
+      "tq_a1_t2_08",
+      "tq_a1_t2_09",
+      "tq_a1_t2_10",
+      "tq_a1_t2_11",
+      "tq_a1_t2_12",
+      "tq_a1_t2_13",
+      "tq_a1_t2_14",
+      "tq_a1_t2_15"
+    ]
+  },
+  {
+    "topic_id": "a1_t3",
+    "level": "A1",
+    "order": 3,
+    "title": "В кафе",
+    "title_en": "At the cafe",
+    "explanation_language": "ru",
+    "intro": "Научитесь заказывать еду и напитки, вежливо просить и попросить счёт.",
+    "vocabulary": [
+      {
+        "word_id": "w_a1_t3_01",
+        "word": "menu",
+        "ipa": "/ˈmenjuː/",
+        "pos": "noun",
+        "translation_ru": "меню",
+        "example_en": "Can I see the menu, please?",
+        "example_ru": "Можно посмотреть меню?"
+      },
+      {
+        "word_id": "w_a1_t3_02",
+        "word": "coffee",
+        "ipa": "/ˈkɒfi/",
+        "pos": "noun",
+        "translation_ru": "кофе",
+        "example_en": "I would like a coffee.",
+        "example_ru": "Я бы хотел кофе."
+      },
+      {
+        "word_id": "w_a1_t3_03",
+        "word": "tea",
+        "ipa": "/tiː/",
+        "pos": "noun",
+        "translation_ru": "чай",
+        "example_en": "Tea with milk, please.",
+        "example_ru": "Чай с молоком, пожалуйста."
+      },
+      {
+        "word_id": "w_a1_t3_04",
+        "word": "water",
+        "ipa": "/ˈwɔːtə/",
+        "pos": "noun",
+        "translation_ru": "вода",
+        "example_en": "A glass of water, please.",
+        "example_ru": "Стакан воды, пожалуйста."
+      },
+      {
+        "word_id": "w_a1_t3_05",
+        "word": "sandwich",
+        "ipa": "/ˈsænwɪdʒ/",
+        "pos": "noun",
+        "translation_ru": "сэндвич, бутерброд",
+        "example_en": "I'd like a chicken sandwich.",
+        "example_ru": "Я бы хотел сэндвич с курицей."
+      },
+      {
+        "word_id": "w_a1_t3_06",
+        "word": "cake",
+        "ipa": "/keɪk/",
+        "pos": "noun",
+        "translation_ru": "торт, пирожное",
+        "example_en": "This chocolate cake is very good.",
+        "example_ru": "Этот шоколадный торт очень вкусный."
+      },
+      {
+        "word_id": "w_a1_t3_07",
+        "word": "milk",
+        "ipa": "/mɪlk/",
+        "pos": "noun",
+        "translation_ru": "молоко",
+        "example_en": "Have you got any milk?",
+        "example_ru": "У вас есть молоко?"
+      },
+      {
+        "word_id": "w_a1_t3_08",
+        "word": "sugar",
+        "ipa": "/ˈʃʊɡə/",
+        "pos": "noun",
+        "translation_ru": "сахар",
+        "example_en": "No sugar, thank you.",
+        "example_ru": "Без сахара, спасибо."
+      },
+      {
+        "word_id": "w_a1_t3_09",
+        "word": "bill",
+        "ipa": "/bɪl/",
+        "pos": "noun",
+        "translation_ru": "счёт",
+        "example_en": "Can we have the bill, please?",
+        "example_ru": "Можно счёт, пожалуйста?"
+      },
+      {
+        "word_id": "w_a1_t3_10",
+        "word": "please",
+        "ipa": "/pliːz/",
+        "pos": "adverb",
+        "translation_ru": "пожалуйста (при просьбе)",
+        "example_en": "Two teas, please.",
+        "example_ru": "Два чая, пожалуйста."
+      },
+      {
+        "word_id": "w_a1_t3_11",
+        "word": "waiter",
+        "ipa": "/ˈweɪtə/",
+        "pos": "noun",
+        "translation_ru": "официант",
+        "example_en": "The waiter brings the menu.",
+        "example_ru": "Официант приносит меню."
+      },
+      {
+        "word_id": "w_a1_t3_12",
+        "word": "hungry",
+        "ipa": "/ˈhʌŋɡri/",
+        "pos": "adjective",
+        "translation_ru": "голодный",
+        "example_en": "I am hungry. Let's eat!",
+        "example_ru": "Я голоден. Давай поедим!"
+      }
+    ],
+    "grammar": {
+      "rule_id": "g_a1_cafe",
+      "title": "would like, can; some / any",
+      "rule_text": "I would like (I'd like) — вежливое «я бы хотел». Can I have …? — «Можно мне …?». Some — в утверждениях и просьбах (some tea, Can I have some water?), any — в вопросах «есть ли …?» и в отрицаниях (Have you got any milk? We haven't got any cake).",
+      "formula": "I would like + существительное · Can I have …, please? · some — просьба/утверждение · any — вопрос/отрицание",
+      "examples": [
+        "I'd like a coffee, please.",
+        "Can I have some water?",
+        "Have you got any sandwiches?",
+        "We haven't got any milk."
+      ],
+      "common_mistake": {
+        "wrong": "Can I have any cake?",
+        "right": "Can I have some cake?"
+      }
+    },
+    "mini_check": [
+      {
+        "question": "I ___ like a tea, please.",
+        "answer": "would"
+      },
+      {
+        "question": "Have you got ___ sugar? (some / any)",
+        "answer": "any"
+      },
+      {
+        "question": "Как попросить счёт?",
+        "answer": "Can I have the bill, please?"
+      }
+    ],
+    "scenario_id": "cafe_order_a1",
+    "exercise_ids": [
+      "ex_a1_t3_01",
+      "ex_a1_t3_02",
+      "ex_a1_t3_03",
+      "ex_a1_t3_04",
+      "ex_a1_t3_05",
+      "ex_a1_t3_06",
+      "ex_a1_t3_07",
+      "ex_a1_t3_08",
+      "ex_a1_t3_09",
+      "ex_a1_t3_10",
+      "ex_a1_t3_11",
+      "ex_a1_t3_12",
+      "ex_a1_t3_13",
+      "ex_a1_t3_14",
+      "ex_a1_t3_15"
+    ],
+    "test_pool_ids": [
+      "tq_a1_t3_01",
+      "tq_a1_t3_02",
+      "tq_a1_t3_03",
+      "tq_a1_t3_04",
+      "tq_a1_t3_05",
+      "tq_a1_t3_06",
+      "tq_a1_t3_07",
+      "tq_a1_t3_08",
+      "tq_a1_t3_09",
+      "tq_a1_t3_10",
+      "tq_a1_t3_11",
+      "tq_a1_t3_12",
+      "tq_a1_t3_13",
+      "tq_a1_t3_14",
+      "tq_a1_t3_15"
+    ]
+  },
+  {
+    "topic_id": "a2_t1",
+    "level": "A2",
+    "order": 1,
+    "title": "Распорядок дня",
+    "title_en": "Daily routine",
+    "explanation_language": "ru",
+    "intro": "Научитесь рассказывать о своём обычном дне: когда вы встаёте, что делаете и как часто.",
+    "vocabulary": [
+      {
+        "word_id": "w_a2_t1_01",
+        "word": "get up",
+        "ipa": "/ˌɡet ˈʌp/",
+        "pos": "phrasal verb",
+        "translation_ru": "вставать (с постели)",
+        "example_en": "I get up at seven.",
+        "example_ru": "Я встаю в семь."
+      },
+      {
+        "word_id": "w_a2_t1_02",
+        "word": "breakfast",
+        "ipa": "/ˈbrekfəst/",
+        "pos": "noun",
+        "translation_ru": "завтрак",
+        "example_en": "She has breakfast at home.",
+        "example_ru": "Она завтракает дома."
+      },
+      {
+        "word_id": "w_a2_t1_03",
+        "word": "usually",
+        "ipa": "/ˈjuːʒuəli/",
+        "pos": "adverb",
+        "translation_ru": "обычно",
+        "example_en": "We usually walk to school.",
+        "example_ru": "Мы обычно ходим в школу пешком."
+      },
+      {
+        "word_id": "w_a2_t1_04",
+        "word": "often",
+        "ipa": "/ˈɒfn/",
+        "pos": "adverb",
+        "translation_ru": "часто",
+        "example_en": "He often plays football.",
+        "example_ru": "Он часто играет в футбол."
+      },
+      {
+        "word_id": "w_a2_t1_05",
+        "word": "sometimes",
+        "ipa": "/ˈsʌmtaɪmz/",
+        "pos": "adverb",
+        "translation_ru": "иногда",
+        "example_en": "I sometimes cook dinner.",
+        "example_ru": "Я иногда готовлю ужин."
+      },
+      {
+        "word_id": "w_a2_t1_06",
+        "word": "never",
+        "ipa": "/ˈnevə/",
+        "pos": "adverb",
+        "translation_ru": "никогда",
+        "example_en": "My dad never drinks coffee.",
+        "example_ru": "Мой папа никогда не пьёт кофе."
+      },
+      {
+        "word_id": "w_a2_t1_07",
+        "word": "always",
+        "ipa": "/ˈɔːlweɪz/",
+        "pos": "adverb",
+        "translation_ru": "всегда",
+        "example_en": "She is always busy.",
+        "example_ru": "Она всегда занята."
+      },
+      {
+        "word_id": "w_a2_t1_08",
+        "word": "weekend",
+        "ipa": "/ˌwiːkˈend/",
+        "pos": "noun",
+        "translation_ru": "выходные",
+        "example_en": "What do you do at the weekend?",
+        "example_ru": "Что ты делаешь на выходных?"
+      },
+      {
+        "word_id": "w_a2_t1_09",
+        "word": "work",
+        "ipa": "/wɜːk/",
+        "pos": "verb",
+        "translation_ru": "работать",
+        "example_en": "My mother works in a bank.",
+        "example_ru": "Моя мама работает в банке."
+      },
+      {
+        "word_id": "w_a2_t1_10",
+        "word": "lunch",
+        "ipa": "/lʌntʃ/",
+        "pos": "noun",
+        "translation_ru": "обед",
+        "example_en": "We have lunch at one o'clock.",
+        "example_ru": "Мы обедаем в час."
+      },
+      {
+        "word_id": "w_a2_t1_11",
+        "word": "go to bed",
+        "ipa": "/ˌɡəʊ tə ˈbed/",
+        "pos": "phrase",
+        "translation_ru": "ложиться спать",
+        "example_en": "I go to bed at eleven.",
+        "example_ru": "Я ложусь спать в одиннадцать."
+      },
+      {
+        "word_id": "w_a2_t1_12",
+        "word": "early",
+        "ipa": "/ˈɜːli/",
+        "pos": "adverb",
+        "translation_ru": "рано",
+        "example_en": "He gets up early on Mondays.",
+        "example_ru": "По понедельникам он встаёт рано."
+      }
+    ],
+    "grammar": {
+      "rule_id": "g_a2_present_simple",
+      "title": "Present Simple и наречия частоты",
+      "rule_text": "Present Simple — для привычек и того, что происходит регулярно. С he/she/it к глаголу добавляется -s/-es (works, goes, watches). Вопросы и отрицания строятся с do/does: Do you work? She doesn't work. Наречия частоты (always, usually, often, sometimes, never) стоят перед основным глаголом, но после am/is/are.",
+      "formula": "I/you/we/they work · he/she/it works; Do/Does + подлежащее + глагол?; don't/doesn't + глагол",
+      "examples": [
+        "She works in a hospital.",
+        "Do you often cook?",
+        "He doesn't drink coffee.",
+        "I am never late."
+      ],
+      "common_mistake": {
+        "wrong": "She work in a bank.",
+        "right": "She works in a bank."
+      }
+    },
+    "mini_check": [
+      {
+        "question": "He ___ (go) to work by bus.",
+        "answer": "goes"
+      },
+      {
+        "question": "___ she like tea? (Do / Does)",
+        "answer": "Does"
+      },
+      {
+        "question": "Поставьте always: I am late.",
+        "answer": "I am always late."
+      }
+    ],
+    "scenario_id": "daily_routine_a2",
+    "exercise_ids": [
+      "ex_a2_t1_01",
+      "ex_a2_t1_02",
+      "ex_a2_t1_03",
+      "ex_a2_t1_04",
+      "ex_a2_t1_05",
+      "ex_a2_t1_06",
+      "ex_a2_t1_07",
+      "ex_a2_t1_08",
+      "ex_a2_t1_09",
+      "ex_a2_t1_10",
+      "ex_a2_t1_11",
+      "ex_a2_t1_12",
+      "ex_a2_t1_13",
+      "ex_a2_t1_14",
+      "ex_a2_t1_15"
+    ],
+    "test_pool_ids": [
+      "tq_a2_t1_01",
+      "tq_a2_t1_02",
+      "tq_a2_t1_03",
+      "tq_a2_t1_04",
+      "tq_a2_t1_05",
+      "tq_a2_t1_06",
+      "tq_a2_t1_07",
+      "tq_a2_t1_08",
+      "tq_a2_t1_09",
+      "tq_a2_t1_10",
+      "tq_a2_t1_11",
+      "tq_a2_t1_12",
+      "tq_a2_t1_13",
+      "tq_a2_t1_14",
+      "tq_a2_t1_15"
+    ]
+  },
+  {
+    "topic_id": "a2_t2",
+    "level": "A2",
+    "order": 2,
+    "title": "Разговор в парке",
+    "title_en": "A talk in the park",
+    "explanation_language": "ru",
+    "intro": "Научитесь описывать, что происходит вокруг прямо сейчас, и говорить о погоде.",
+    "vocabulary": [
+      {
+        "word_id": "w_a2_t2_01",
+        "word": "weather",
+        "ipa": "/ˈweðə/",
+        "pos": "noun",
+        "translation_ru": "погода",
+        "example_en": "The weather is nice today.",
+        "example_ru": "Сегодня хорошая погода."
+      },
+      {
+        "word_id": "w_a2_t2_02",
+        "word": "sunny",
+        "ipa": "/ˈsʌni/",
+        "pos": "adjective",
+        "translation_ru": "солнечный",
+        "example_en": "It is sunny and warm.",
+        "example_ru": "Солнечно и тепло."
+      },
+      {
+        "word_id": "w_a2_t2_03",
+        "word": "windy",
+        "ipa": "/ˈwɪndi/",
+        "pos": "adjective",
+        "translation_ru": "ветреный",
+        "example_en": "It is very windy today.",
+        "example_ru": "Сегодня очень ветрено."
+      },
+      {
+        "word_id": "w_a2_t2_04",
+        "word": "warm",
+        "ipa": "/wɔːm/",
+        "pos": "adjective",
+        "translation_ru": "тёплый",
+        "example_en": "It's warm, so I am not wearing a coat.",
+        "example_ru": "Тепло, поэтому я без пальто."
+      },
+      {
+        "word_id": "w_a2_t2_05",
+        "word": "dog",
+        "ipa": "/dɒɡ/",
+        "pos": "noun",
+        "translation_ru": "собака",
+        "example_en": "A man is walking his dog.",
+        "example_ru": "Мужчина гуляет с собакой."
+      },
+      {
+        "word_id": "w_a2_t2_06",
+        "word": "squirrel",
+        "ipa": "/ˈskwɪrəl/",
+        "pos": "noun",
+        "translation_ru": "белка",
+        "example_en": "Look! A squirrel is eating a nut.",
+        "example_ru": "Смотри! Белка ест орех."
+      },
+      {
+        "word_id": "w_a2_t2_07",
+        "word": "bird",
+        "ipa": "/bɜːd/",
+        "pos": "noun",
+        "translation_ru": "птица",
+        "example_en": "There are two birds in the tree.",
+        "example_ru": "На дереве две птицы."
+      },
+      {
+        "word_id": "w_a2_t2_08",
+        "word": "bench",
+        "ipa": "/bentʃ/",
+        "pos": "noun",
+        "translation_ru": "скамейка",
+        "example_en": "There is an old man on the bench.",
+        "example_ru": "На скамейке сидит пожилой мужчина."
+      },
+      {
+        "word_id": "w_a2_t2_09",
+        "word": "food stall",
+        "ipa": "/ˈfuːd stɔːl/",
+        "pos": "noun",
+        "translation_ru": "ларёк с едой",
+        "example_en": "There is a food stall near the lake.",
+        "example_ru": "У озера есть ларёк с едой."
+      },
+      {
+        "word_id": "w_a2_t2_10",
+        "word": "ice cream",
+        "ipa": "/ˌaɪs ˈkriːm/",
+        "pos": "noun",
+        "translation_ru": "мороженое",
+        "example_en": "The children are eating ice cream.",
+        "example_ru": "Дети едят мороженое."
+      },
+      {
+        "word_id": "w_a2_t2_11",
+        "word": "jogging",
+        "ipa": "/ˈdʒɒɡɪŋ/",
+        "pos": "noun",
+        "translation_ru": "бег трусцой, пробежка",
+        "example_en": "Jogging is good for your health.",
+        "example_ru": "Бег полезен для здоровья."
+      },
+      {
+        "word_id": "w_a2_t2_12",
+        "word": "run",
+        "ipa": "/rʌn/",
+        "pos": "verb",
+        "translation_ru": "бегать, бежать",
+        "example_en": "People are running in the park.",
+        "example_ru": "Люди бегают в парке."
+      }
+    ],
+    "grammar": {
+      "rule_id": "g_a2_present_continuous",
+      "title": "Present Continuous; there is / there are",
+      "rule_text": "Present Continuous — то, что происходит прямо сейчас: am/is/are + глагол с -ing (I am walking, they are running). There is / there are — «есть, находится»: there is + единственное число, there are + множественное (There is a dog. There are two birds).",
+      "formula": "am/is/are + глагол-ing; вопрос: Am/Is/Are + подлежащее + глагол-ing?; there is + ед. ч. · there are + мн. ч.",
+      "examples": [
+        "I am walking in the park.",
+        "What are you doing?",
+        "There is a café near the lake.",
+        "There are many people today."
+      ],
+      "common_mistake": {
+        "wrong": "I walk with my friend now.",
+        "right": "I am walking with my friend now."
+      }
+    },
+    "mini_check": [
+      {
+        "question": "Look! The dog ___ (swim).",
+        "answer": "is swimming"
+      },
+      {
+        "question": "There ___ two benches. (is / are)",
+        "answer": "are"
+      },
+      {
+        "question": "Как спросить «Что ты сейчас делаешь?»",
+        "answer": "What are you doing?"
+      }
+    ],
+    "scenario_id": "park_talk_a2",
+    "exercise_ids": [
+      "ex_a2_t2_01",
+      "ex_a2_t2_02",
+      "ex_a2_t2_03",
+      "ex_a2_t2_04",
+      "ex_a2_t2_05",
+      "ex_a2_t2_06",
+      "ex_a2_t2_07",
+      "ex_a2_t2_08",
+      "ex_a2_t2_09",
+      "ex_a2_t2_10",
+      "ex_a2_t2_11",
+      "ex_a2_t2_12",
+      "ex_a2_t2_13",
+      "ex_a2_t2_14",
+      "ex_a2_t2_15"
+    ],
+    "test_pool_ids": [
+      "tq_a2_t2_01",
+      "tq_a2_t2_02",
+      "tq_a2_t2_03",
+      "tq_a2_t2_04",
+      "tq_a2_t2_05",
+      "tq_a2_t2_06",
+      "tq_a2_t2_07",
+      "tq_a2_t2_08",
+      "tq_a2_t2_09",
+      "tq_a2_t2_10",
+      "tq_a2_t2_11",
+      "tq_a2_t2_12",
+      "tq_a2_t2_13",
+      "tq_a2_t2_14",
+      "tq_a2_t2_15"
+    ]
+  },
+  {
+    "topic_id": "a2_t3",
+    "level": "A2",
+    "order": 3,
+    "title": "Как прошли выходные",
+    "title_en": "Last weekend",
+    "explanation_language": "ru",
+    "intro": "Научитесь рассказывать о прошедших событиях: где вы были, что видели и что делали.",
+    "vocabulary": [
+      {
+        "word_id": "w_a2_t3_01",
+        "word": "trip",
+        "ipa": "/trɪp/",
+        "pos": "noun",
+        "translation_ru": "поездка",
+        "example_en": "We went on a trip to Kazan.",
+        "example_ru": "Мы съездили в Казань."
+      },
+      {
+        "word_id": "w_a2_t3_02",
+        "word": "ticket",
+        "ipa": "/ˈtɪkɪt/",
+        "pos": "noun",
+        "translation_ru": "билет",
+        "example_en": "I bought two tickets for the concert.",
+        "example_ru": "Я купил два билета на концерт."
+      },
+      {
+        "word_id": "w_a2_t3_03",
+        "word": "museum",
+        "ipa": "/mjuˈziːəm/",
+        "pos": "noun",
+        "translation_ru": "музей",
+        "example_en": "We visited a museum on Saturday.",
+        "example_ru": "В субботу мы сходили в музей."
+      },
+      {
+        "word_id": "w_a2_t3_04",
+        "word": "visit",
+        "ipa": "/ˈvɪzɪt/",
+        "pos": "verb",
+        "translation_ru": "посещать, навещать",
+        "example_en": "My grandparents visited us last week.",
+        "example_ru": "На прошлой неделе к нам приезжали бабушка с дедушкой."
+      },
+      {
+        "word_id": "w_a2_t3_05",
+        "word": "yesterday",
+        "ipa": "/ˈjestədeɪ/",
+        "pos": "adverb",
+        "translation_ru": "вчера",
+        "example_en": "Yesterday I stayed at home.",
+        "example_ru": "Вчера я был дома."
+      },
+      {
+        "word_id": "w_a2_t3_06",
+        "word": "last",
+        "ipa": "/lɑːst/",
+        "pos": "adjective",
+        "translation_ru": "прошлый",
+        "example_en": "Last weekend was great.",
+        "example_ru": "Прошлые выходные были отличными."
+      },
+      {
+        "word_id": "w_a2_t3_07",
+        "word": "ago",
+        "ipa": "/əˈɡəʊ/",
+        "pos": "adverb",
+        "translation_ru": "назад",
+        "example_en": "I saw him two days ago.",
+        "example_ru": "Я видел его два дня назад."
+      },
+      {
+        "word_id": "w_a2_t3_08",
+        "word": "cinema",
+        "ipa": "/ˈsɪnəmə/",
+        "pos": "noun",
+        "translation_ru": "кинотеатр, кино",
+        "example_en": "We went to the cinema on Sunday.",
+        "example_ru": "В воскресенье мы ходили в кино."
+      },
+      {
+        "word_id": "w_a2_t3_09",
+        "word": "concert",
+        "ipa": "/ˈkɒnsət/",
+        "pos": "noun",
+        "translation_ru": "концерт",
+        "example_en": "The concert was very loud.",
+        "example_ru": "Концерт был очень громким."
+      },
+      {
+        "word_id": "w_a2_t3_10",
+        "word": "tired",
+        "ipa": "/ˈtaɪəd/",
+        "pos": "adjective",
+        "translation_ru": "уставший",
+        "example_en": "I was tired after the trip.",
+        "example_ru": "После поездки я устал."
+      },
+      {
+        "word_id": "w_a2_t3_11",
+        "word": "buy",
+        "ipa": "/baɪ/",
+        "pos": "verb",
+        "translation_ru": "покупать (bought)",
+        "example_en": "She bought a new jacket.",
+        "example_ru": "Она купила новую куртку."
+      },
+      {
+        "word_id": "w_a2_t3_12",
+        "word": "see",
+        "ipa": "/siː/",
+        "pos": "verb",
+        "translation_ru": "видеть (saw)",
+        "example_en": "Did you see the new film?",
+        "example_ru": "Ты видел новый фильм?"
+      }
+    ],
+    "grammar": {
+      "rule_id": "g_a2_past_simple",
+      "title": "Past Simple",
+      "rule_text": "Past Simple — законченные действия в прошлом (yesterday, last weekend, two days ago). Правильные глаголы получают -ed (visited, played), неправильные имеют особую форму (go — went, see — saw). Вопросы и отрицания строятся с did, а глагол остаётся в начальной форме: Did you go? I didn't go.",
+      "formula": "глагол + -ed / вторая форма; Did + подлежащее + глагол?; didn't + глагол",
+      "examples": [
+        "We visited a museum.",
+        "I went to the cinema yesterday.",
+        "Did you buy the tickets?",
+        "She didn't see the film."
+      ],
+      "common_mistake": {
+        "wrong": "I goed to the park.",
+        "right": "I went to the park."
+      }
+    },
+    "mini_check": [
+      {
+        "question": "Yesterday I ___ (go) to the cinema.",
+        "answer": "went"
+      },
+      {
+        "question": "___ you see the concert? (Do / Did)",
+        "answer": "Did"
+      },
+      {
+        "question": "Как сказать «Я не купил билеты»?",
+        "answer": "I didn't buy the tickets."
+      }
+    ],
+    "scenario_id": "weekend_story_a2",
+    "exercise_ids": [
+      "ex_a2_t3_01",
+      "ex_a2_t3_02",
+      "ex_a2_t3_03",
+      "ex_a2_t3_04",
+      "ex_a2_t3_05",
+      "ex_a2_t3_06",
+      "ex_a2_t3_07",
+      "ex_a2_t3_08",
+      "ex_a2_t3_09",
+      "ex_a2_t3_10",
+      "ex_a2_t3_11",
+      "ex_a2_t3_12",
+      "ex_a2_t3_13",
+      "ex_a2_t3_14",
+      "ex_a2_t3_15"
+    ],
+    "test_pool_ids": [
+      "tq_a2_t3_01",
+      "tq_a2_t3_02",
+      "tq_a2_t3_03",
+      "tq_a2_t3_04",
+      "tq_a2_t3_05",
+      "tq_a2_t3_06",
+      "tq_a2_t3_07",
+      "tq_a2_t3_08",
+      "tq_a2_t3_09",
+      "tq_a2_t3_10",
+      "tq_a2_t3_11",
+      "tq_a2_t3_12",
+      "tq_a2_t3_13",
+      "tq_a2_t3_14",
+      "tq_a2_t3_15"
+    ]
+  },
+  {
+    "topic_id": "b1_t1",
+    "level": "B1",
+    "order": 1,
+    "title": "Опыт путешествий",
+    "title_en": "Travel experiences",
+    "explanation_language": "en",
+    "intro": "Learn to talk about places you have been to and trips you took: what happened, when, and what went wrong.",
+    "vocabulary": [
+      {
+        "word_id": "w_b1_t1_01",
+        "word": "abroad",
+        "ipa": "/əˈbrɔːd/",
+        "pos": "adverb",
+        "translation_ru": "за границей, за границу",
+        "example_en": "Have you ever been abroad?",
+        "example_ru": "Ты когда-нибудь был за границей?"
+      },
+      {
+        "word_id": "w_b1_t1_02",
+        "word": "flight",
+        "ipa": "/flaɪt/",
+        "pos": "noun",
+        "translation_ru": "рейс, перелёт",
+        "example_en": "Our flight was two hours late.",
+        "example_ru": "Наш рейс задержался на два часа."
+      },
+      {
+        "word_id": "w_b1_t1_03",
+        "word": "luggage",
+        "ipa": "/ˈlʌɡɪdʒ/",
+        "pos": "noun",
+        "translation_ru": "багаж",
+        "example_en": "They lost my luggage at the airport.",
+        "example_ru": "В аэропорту потеряли мой багаж."
+      },
+      {
+        "word_id": "w_b1_t1_04",
+        "word": "sightseeing",
+        "ipa": "/ˈsaɪtsiːɪŋ/",
+        "pos": "noun",
+        "translation_ru": "осмотр достопримечательностей",
+        "example_en": "We spent the whole day sightseeing.",
+        "example_ru": "Мы весь день осматривали достопримечательности."
+      },
+      {
+        "word_id": "w_b1_t1_05",
+        "word": "ever",
+        "ipa": "/ˈevə/",
+        "pos": "adverb",
+        "translation_ru": "когда-либо",
+        "example_en": "Have you ever eaten sushi?",
+        "example_ru": "Ты когда-нибудь ел суши?"
+      },
+      {
+        "word_id": "w_b1_t1_06",
+        "word": "already",
+        "ipa": "/ɔːlˈredi/",
+        "pos": "adverb",
+        "translation_ru": "уже",
+        "example_en": "I have already packed my bag.",
+        "example_ru": "Я уже собрал сумку."
+      },
+      {
+        "word_id": "w_b1_t1_07",
+        "word": "yet",
+        "ipa": "/jet/",
+        "pos": "adverb",
+        "translation_ru": "уже (в вопросе), ещё (в отрицании)",
+        "example_en": "Have you booked the hotel yet?",
+        "example_ru": "Ты уже забронировал отель?"
+      },
+      {
+        "word_id": "w_b1_t1_08",
+        "word": "passport",
+        "ipa": "/ˈpɑːspɔːt/",
+        "pos": "noun",
+        "translation_ru": "паспорт",
+        "example_en": "Don't forget your passport!",
+        "example_ru": "Не забудь паспорт!"
+      },
+      {
+        "word_id": "w_b1_t1_09",
+        "word": "journey",
+        "ipa": "/ˈdʒɜːni/",
+        "pos": "noun",
+        "translation_ru": "поездка, путь",
+        "example_en": "The journey took twelve hours.",
+        "example_ru": "Поездка заняла двенадцать часов."
+      },
+      {
+        "word_id": "w_b1_t1_10",
+        "word": "destination",
+        "ipa": "/ˌdestɪˈneɪʃn/",
+        "pos": "noun",
+        "translation_ru": "место назначения",
+        "example_en": "Rome is a popular tourist destination.",
+        "example_ru": "Рим — популярное туристическое направление."
+      },
+      {
+        "word_id": "w_b1_t1_11",
+        "word": "book",
+        "ipa": "/bʊk/",
+        "pos": "verb",
+        "translation_ru": "бронировать",
+        "example_en": "I booked the tickets last month.",
+        "example_ru": "Я забронировал билеты в прошлом месяце."
+      },
+      {
+        "word_id": "w_b1_t1_12",
+        "word": "delay",
+        "ipa": "/dɪˈleɪ/",
+        "pos": "noun",
+        "translation_ru": "задержка",
+        "example_en": "There was a long delay at the airport.",
+        "example_ru": "В аэропорту была долгая задержка."
+      }
+    ],
+    "grammar": {
+      "rule_id": "g_b1_present_perfect",
+      "title": "Present Perfect vs Past Simple",
+      "rule_text": "Use the Present Perfect (have/has + past participle) for experiences and results when the time is not said or not finished: I have been to Paris. Use the Past Simple when you say or ask when it happened: I went to Paris in 2023. Ever, never, already, yet and just usually go with the Present Perfect; yesterday, last year and ago go with the Past Simple.",
+      "formula": "have/has + past participle (been, seen, visited) · past simple + finished time (last year, in 2023, ago, when …?)",
+      "examples": [
+        "I have never been to Japan.",
+        "She went to Japan last spring.",
+        "Have you booked the hotel yet?",
+        "When did you arrive?"
+      ],
+      "common_mistake": {
+        "wrong": "I have been to China last year.",
+        "right": "I went to China last year."
+      }
+    },
+    "mini_check": [
+      {
+        "question": "I ___ (never / be) to Spain.",
+        "answer": "have never been"
+      },
+      {
+        "question": "We ___ (go) to Rome two years ago.",
+        "answer": "went"
+      },
+      {
+        "question": "Which word goes with the Past Simple: yet, ever, ago?",
+        "answer": "ago"
+      }
+    ],
+    "scenario_id": "train_trip_b1",
+    "exercise_ids": [
+      "ex_b1_t1_01",
+      "ex_b1_t1_02",
+      "ex_b1_t1_03",
+      "ex_b1_t1_04",
+      "ex_b1_t1_05",
+      "ex_b1_t1_06",
+      "ex_b1_t1_07",
+      "ex_b1_t1_08",
+      "ex_b1_t1_09",
+      "ex_b1_t1_10",
+      "ex_b1_t1_11",
+      "ex_b1_t1_12",
+      "ex_b1_t1_13",
+      "ex_b1_t1_14",
+      "ex_b1_t1_15"
+    ],
+    "test_pool_ids": [
+      "tq_b1_t1_01",
+      "tq_b1_t1_02",
+      "tq_b1_t1_03",
+      "tq_b1_t1_04",
+      "tq_b1_t1_05",
+      "tq_b1_t1_06",
+      "tq_b1_t1_07",
+      "tq_b1_t1_08",
+      "tq_b1_t1_09",
+      "tq_b1_t1_10",
+      "tq_b1_t1_11",
+      "tq_b1_t1_12",
+      "tq_b1_t1_13",
+      "tq_b1_t1_14",
+      "tq_b1_t1_15"
+    ]
+  },
+  {
+    "topic_id": "b1_t2",
+    "level": "B1",
+    "order": 2,
+    "title": "У врача",
+    "title_en": "At the doctor's",
+    "explanation_language": "en",
+    "intro": "Learn to describe how you feel, understand a doctor's advice and talk about what you must or should do.",
+    "vocabulary": [
+      {
+        "word_id": "w_b1_t2_01",
+        "word": "symptom",
+        "ipa": "/ˈsɪmptəm/",
+        "pos": "noun",
+        "translation_ru": "симптом",
+        "example_en": "What are your symptoms?",
+        "example_ru": "Какие у вас симптомы?"
+      },
+      {
+        "word_id": "w_b1_t2_02",
+        "word": "headache",
+        "ipa": "/ˈhedeɪk/",
+        "pos": "noun",
+        "translation_ru": "головная боль",
+        "example_en": "I have a terrible headache.",
+        "example_ru": "У меня ужасно болит голова."
+      },
+      {
+        "word_id": "w_b1_t2_03",
+        "word": "appointment",
+        "ipa": "/əˈpɔɪntmənt/",
+        "pos": "noun",
+        "translation_ru": "запись (на приём), встреча",
+        "example_en": "I'd like to make an appointment with the doctor.",
+        "example_ru": "Я хотел бы записаться к врачу."
+      },
+      {
+        "word_id": "w_b1_t2_04",
+        "word": "prescription",
+        "ipa": "/prɪˈskrɪpʃn/",
+        "pos": "noun",
+        "translation_ru": "рецепт (врача)",
+        "example_en": "The doctor gave me a prescription.",
+        "example_ru": "Врач выписал мне рецепт."
+      },
+      {
+        "word_id": "w_b1_t2_05",
+        "word": "rest",
+        "ipa": "/rest/",
+        "pos": "noun, verb",
+        "translation_ru": "отдых; отдыхать",
+        "example_en": "You should get some rest.",
+        "example_ru": "Вам нужно отдохнуть."
+      },
+      {
+        "word_id": "w_b1_t2_06",
+        "word": "fever",
+        "ipa": "/ˈfiːvə/",
+        "pos": "noun",
+        "translation_ru": "жар, высокая температура",
+        "example_en": "She has a high fever.",
+        "example_ru": "У неё высокая температура."
+      },
+      {
+        "word_id": "w_b1_t2_07",
+        "word": "cough",
+        "ipa": "/kɒf/",
+        "pos": "noun",
+        "translation_ru": "кашель",
+        "example_en": "I've had a cough for a week.",
+        "example_ru": "У меня кашель уже неделю."
+      },
+      {
+        "word_id": "w_b1_t2_08",
+        "word": "sore throat",
+        "ipa": "/ˌsɔː ˈθrəʊt/",
+        "pos": "noun",
+        "translation_ru": "боль в горле",
+        "example_en": "I have a sore throat.",
+        "example_ru": "У меня болит горло."
+      },
+      {
+        "word_id": "w_b1_t2_09",
+        "word": "medicine",
+        "ipa": "/ˈmedsn/",
+        "pos": "noun",
+        "translation_ru": "лекарство",
+        "example_en": "Take this medicine three times a day.",
+        "example_ru": "Принимайте это лекарство три раза в день."
+      },
+      {
+        "word_id": "w_b1_t2_10",
+        "word": "pharmacy",
+        "ipa": "/ˈfɑːməsi/",
+        "pos": "noun",
+        "translation_ru": "аптека",
+        "example_en": "You can buy it at the pharmacy.",
+        "example_ru": "Это можно купить в аптеке."
+      },
+      {
+        "word_id": "w_b1_t2_11",
+        "word": "patient",
+        "ipa": "/ˈpeɪʃnt/",
+        "pos": "noun",
+        "translation_ru": "пациент",
+        "example_en": "The patient is waiting outside.",
+        "example_ru": "Пациент ждёт снаружи."
+      },
+      {
+        "word_id": "w_b1_t2_12",
+        "word": "recover",
+        "ipa": "/rɪˈkʌvə/",
+        "pos": "verb",
+        "translation_ru": "выздоравливать",
+        "example_en": "It usually takes a week to recover from the flu.",
+        "example_ru": "От гриппа обычно выздоравливают за неделю."
+      }
+    ],
+    "grammar": {
+      "rule_id": "g_b1_modals",
+      "title": "should, have to, must",
+      "rule_text": "Should + verb gives advice: You should rest. Have to + verb means something is necessary because of rules or circumstances: I have to take this medicine twice a day. Must + verb shows strong necessity, often from the speaker: You must stay in bed. Mustn't means 'it is not allowed', but don't have to means 'it is not necessary'.",
+      "formula": "should / must + verb (no 'to') · have to / has to + verb · mustn't = not allowed · don't have to = not necessary",
+      "examples": [
+        "You should drink more water.",
+        "I have to see a doctor today.",
+        "You mustn't smoke here.",
+        "You don't have to pay. It's free."
+      ],
+      "common_mistake": {
+        "wrong": "You should to rest.",
+        "right": "You should rest."
+      }
+    },
+    "mini_check": [
+      {
+        "question": "You look tired. You ___ go to bed. (should / mustn't)",
+        "answer": "should"
+      },
+      {
+        "question": "It's free, so you ___ pay. (mustn't / don't have to)",
+        "answer": "don't have to"
+      },
+      {
+        "question": "She ___ to work on Saturdays. (have / has)",
+        "answer": "has"
+      }
+    ],
+    "scenario_id": "doctor_visit_b1",
+    "exercise_ids": [
+      "ex_b1_t2_01",
+      "ex_b1_t2_02",
+      "ex_b1_t2_03",
+      "ex_b1_t2_04",
+      "ex_b1_t2_05",
+      "ex_b1_t2_06",
+      "ex_b1_t2_07",
+      "ex_b1_t2_08",
+      "ex_b1_t2_09",
+      "ex_b1_t2_10",
+      "ex_b1_t2_11",
+      "ex_b1_t2_12",
+      "ex_b1_t2_13",
+      "ex_b1_t2_14",
+      "ex_b1_t2_15"
+    ],
+    "test_pool_ids": [
+      "tq_b1_t2_01",
+      "tq_b1_t2_02",
+      "tq_b1_t2_03",
+      "tq_b1_t2_04",
+      "tq_b1_t2_05",
+      "tq_b1_t2_06",
+      "tq_b1_t2_07",
+      "tq_b1_t2_08",
+      "tq_b1_t2_09",
+      "tq_b1_t2_10",
+      "tq_b1_t2_11",
+      "tq_b1_t2_12",
+      "tq_b1_t2_13",
+      "tq_b1_t2_14",
+      "tq_b1_t2_15"
+    ]
+  },
+  {
+    "topic_id": "b1_t3",
+    "level": "B1",
+    "order": 3,
+    "title": "Учёба и планы",
+    "title_en": "Studies and plans",
+    "explanation_language": "en",
+    "intro": "Learn to talk about your studies and future plans, and about what will happen if something happens.",
+    "vocabulary": [
+      {
+        "word_id": "w_b1_t3_01",
+        "word": "degree",
+        "ipa": "/dɪˈɡriː/",
+        "pos": "noun",
+        "translation_ru": "(учёная) степень, диплом",
+        "example_en": "She has a degree in computer science.",
+        "example_ru": "У неё диплом по информатике."
+      },
+      {
+        "word_id": "w_b1_t3_02",
+        "word": "exam",
+        "ipa": "/ɪɡˈzæm/",
+        "pos": "noun",
+        "translation_ru": "экзамен",
+        "example_en": "I have an exam on Friday.",
+        "example_ru": "У меня экзамен в пятницу."
+      },
+      {
+        "word_id": "w_b1_t3_03",
+        "word": "apply",
+        "ipa": "/əˈplaɪ/",
+        "pos": "verb",
+        "translation_ru": "подавать заявку",
+        "example_en": "I'm going to apply for a job in Berlin.",
+        "example_ru": "Я собираюсь подать заявку на работу в Берлине."
+      },
+      {
+        "word_id": "w_b1_t3_04",
+        "word": "deadline",
+        "ipa": "/ˈdedlaɪn/",
+        "pos": "noun",
+        "translation_ru": "крайний срок, дедлайн",
+        "example_en": "The deadline for the project is next Monday.",
+        "example_ru": "Срок сдачи проекта — следующий понедельник."
+      },
+      {
+        "word_id": "w_b1_t3_05",
+        "word": "internship",
+        "ipa": "/ˈɪntɜːnʃɪp/",
+        "pos": "noun",
+        "translation_ru": "стажировка",
+        "example_en": "He is doing an internship at a bank.",
+        "example_ru": "Он проходит стажировку в банке."
+      },
+      {
+        "word_id": "w_b1_t3_06",
+        "word": "graduate",
+        "ipa": "/ˈɡrædʒueɪt/",
+        "pos": "verb",
+        "translation_ru": "окончить (вуз)",
+        "example_en": "I will graduate next year.",
+        "example_ru": "Я окончу университет в следующем году."
+      },
+      {
+        "word_id": "w_b1_t3_07",
+        "word": "scholarship",
+        "ipa": "/ˈskɒləʃɪp/",
+        "pos": "noun",
+        "translation_ru": "стипендия, грант на обучение",
+        "example_en": "She got a scholarship to study in Spain.",
+        "example_ru": "Она получила грант на учёбу в Испании."
+      },
+      {
+        "word_id": "w_b1_t3_08",
+        "word": "career",
+        "ipa": "/kəˈrɪə/",
+        "pos": "noun",
+        "translation_ru": "карьера",
+        "example_en": "I want a career in data science.",
+        "example_ru": "Я хочу построить карьеру в науке о данных."
+      },
+      {
+        "word_id": "w_b1_t3_09",
+        "word": "subject",
+        "ipa": "/ˈsʌbdʒɪkt/",
+        "pos": "noun",
+        "translation_ru": "(учебный) предмет",
+        "example_en": "Maths is my favourite subject.",
+        "example_ru": "Математика — мой любимый предмет."
+      },
+      {
+        "word_id": "w_b1_t3_10",
+        "word": "course",
+        "ipa": "/kɔːs/",
+        "pos": "noun",
+        "translation_ru": "курс",
+        "example_en": "I'm taking an online course in Python.",
+        "example_ru": "Я прохожу онлайн-курс по Python."
+      },
+      {
+        "word_id": "w_b1_t3_11",
+        "word": "pass",
+        "ipa": "/pɑːs/",
+        "pos": "verb",
+        "translation_ru": "сдать (экзамен)",
+        "example_en": "If you study hard, you will pass.",
+        "example_ru": "Если будешь усердно заниматься, сдашь."
+      },
+      {
+        "word_id": "w_b1_t3_12",
+        "word": "fail",
+        "ipa": "/feɪl/",
+        "pos": "verb",
+        "translation_ru": "провалить (экзамен)",
+        "example_en": "Don't worry, you won't fail.",
+        "example_ru": "Не волнуйся, ты не провалишься."
+      }
+    ],
+    "grammar": {
+      "rule_id": "g_b1_future_conditional",
+      "title": "be going to / will; First Conditional",
+      "rule_text": "Be going to + verb is for plans and intentions you have already decided, and for predictions based on what you can see now: I'm going to apply for a master's. Will + verb is for decisions made at the moment of speaking, predictions and promises: I'll help you. The First Conditional talks about a real possible future: If + Present Simple, will + verb. Don't use will after if: If I pass the exam, I will celebrate.",
+      "formula": "am/is/are going to + verb · will + verb · If + Present Simple, will + verb",
+      "examples": [
+        "I'm going to study in Germany.",
+        "— It's cold. — I'll close the window.",
+        "If it rains, we will stay at home.",
+        "If you don't hurry, you will miss the bus."
+      ],
+      "common_mistake": {
+        "wrong": "If I will get a scholarship, I will go.",
+        "right": "If I get a scholarship, I will go."
+      }
+    },
+    "mini_check": [
+      {
+        "question": "If you ___ (study), you will pass.",
+        "answer": "study"
+      },
+      {
+        "question": "I've decided: I ___ going to learn German.",
+        "answer": "am"
+      },
+      {
+        "question": "— The phone is ringing. — I ___ get it! (will / am going to)",
+        "answer": "will"
+      }
+    ],
+    "scenario_id": "study_plans_b1",
+    "exercise_ids": [
+      "ex_b1_t3_01",
+      "ex_b1_t3_02",
+      "ex_b1_t3_03",
+      "ex_b1_t3_04",
+      "ex_b1_t3_05",
+      "ex_b1_t3_06",
+      "ex_b1_t3_07",
+      "ex_b1_t3_08",
+      "ex_b1_t3_09",
+      "ex_b1_t3_10",
+      "ex_b1_t3_11",
+      "ex_b1_t3_12",
+      "ex_b1_t3_13",
+      "ex_b1_t3_14",
+      "ex_b1_t3_15"
+    ],
+    "test_pool_ids": [
+      "tq_b1_t3_01",
+      "tq_b1_t3_02",
+      "tq_b1_t3_03",
+      "tq_b1_t3_04",
+      "tq_b1_t3_05",
+      "tq_b1_t3_06",
+      "tq_b1_t3_07",
+      "tq_b1_t3_08",
+      "tq_b1_t3_09",
+      "tq_b1_t3_10",
+      "tq_b1_t3_11",
+      "tq_b1_t3_12",
+      "tq_b1_t3_13",
+      "tq_b1_t3_14",
+      "tq_b1_t3_15"
+    ]
+  },
+  {
+    "topic_id": "b2_t1",
+    "level": "B2",
+    "order": 1,
+    "title": "Собеседование",
+    "title_en": "Job interview",
+    "explanation_language": "en",
+    "intro": "Learn to present your experience and skills in a job interview and to ask polite, formal questions.",
+    "vocabulary": [
+      {
+        "word_id": "w_b2_t1_01",
+        "word": "experience",
+        "ipa": "/ɪkˈspɪəriəns/",
+        "pos": "noun",
+        "translation_ru": "опыт",
+        "example_en": "Do you have any experience in sales?",
+        "example_ru": "У вас есть опыт в продажах?"
+      },
+      {
+        "word_id": "w_b2_t1_02",
+        "word": "skill",
+        "ipa": "/skɪl/",
+        "pos": "noun",
+        "translation_ru": "навык",
+        "example_en": "Communication is a key skill for this job.",
+        "example_ru": "Общение — ключевой навык для этой работы."
+      },
+      {
+        "word_id": "w_b2_t1_03",
+        "word": "strength",
+        "ipa": "/streŋθ/",
+        "pos": "noun",
+        "translation_ru": "сильная сторона",
+        "example_en": "My main strength is attention to detail.",
+        "example_ru": "Моя главная сильная сторона — внимание к деталям."
+      },
+      {
+        "word_id": "w_b2_t1_04",
+        "word": "weakness",
+        "ipa": "/ˈwiːknəs/",
+        "pos": "noun",
+        "translation_ru": "слабая сторона",
+        "example_en": "My weakness is that I sometimes work too slowly.",
+        "example_ru": "Моя слабость — иногда я работаю слишком медленно."
+      },
+      {
+        "word_id": "w_b2_t1_05",
+        "word": "responsibility",
+        "ipa": "/rɪˌspɒnsəˈbɪləti/",
+        "pos": "noun",
+        "translation_ru": "обязанность, ответственность",
+        "example_en": "My responsibilities included data analysis.",
+        "example_ru": "В мои обязанности входил анализ данных."
+      },
+      {
+        "word_id": "w_b2_t1_06",
+        "word": "team",
+        "ipa": "/tiːm/",
+        "pos": "noun",
+        "translation_ru": "команда",
+        "example_en": "I enjoy working in a team.",
+        "example_ru": "Мне нравится работать в команде."
+      },
+      {
+        "word_id": "w_b2_t1_07",
+        "word": "candidate",
+        "ipa": "/ˈkændɪdət/",
+        "pos": "noun",
+        "translation_ru": "кандидат",
+        "example_en": "We have interviewed five candidates.",
+        "example_ru": "Мы провели собеседование с пятью кандидатами."
+      },
+      {
+        "word_id": "w_b2_t1_08",
+        "word": "position",
+        "ipa": "/pəˈzɪʃn/",
+        "pos": "noun",
+        "translation_ru": "должность",
+        "example_en": "I am applying for the position of junior analyst.",
+        "example_ru": "Я претендую на должность младшего аналитика."
+      },
+      {
+        "word_id": "w_b2_t1_09",
+        "word": "employer",
+        "ipa": "/ɪmˈplɔɪə/",
+        "pos": "noun",
+        "translation_ru": "работодатель",
+        "example_en": "My previous employer was a large bank.",
+        "example_ru": "Моим прошлым работодателем был крупный банк."
+      },
+      {
+        "word_id": "w_b2_t1_10",
+        "word": "salary",
+        "ipa": "/ˈsæləri/",
+        "pos": "noun",
+        "translation_ru": "зарплата, оклад",
+        "example_en": "What salary do you expect?",
+        "example_ru": "На какую зарплату вы рассчитываете?"
+      },
+      {
+        "word_id": "w_b2_t1_11",
+        "word": "achievement",
+        "ipa": "/əˈtʃiːvmənt/",
+        "pos": "noun",
+        "translation_ru": "достижение",
+        "example_en": "My biggest achievement was launching a new app.",
+        "example_ru": "Моё главное достижение — запуск нового приложения."
+      },
+      {
+        "word_id": "w_b2_t1_12",
+        "word": "qualification",
+        "ipa": "/ˌkwɒlɪfɪˈkeɪʃn/",
+        "pos": "noun",
+        "translation_ru": "квалификация; диплом, сертификат",
+        "example_en": "What qualifications do you have?",
+        "example_ru": "Какая у вас квалификация?"
+      }
+    ],
+    "grammar": {
+      "rule_id": "g_b2_ppc",
+      "title": "Present Perfect Continuous; formal questions",
+      "rule_text": "Use the Present Perfect Continuous (have/has been + -ing) for an activity that started in the past and is still going on or has just stopped, often with for and since: I have been working here for two years. It stresses how long the activity has lasted. Stative verbs (know, like, believe, be) usually take the simple form: I have known him for years. In an interview, prefer full, polite questions: Could you tell me about …? Would you mind explaining …?",
+      "formula": "have/has been + verb-ing + for (a period) / since (a starting point) · Could you … ? · Would you mind + verb-ing …?",
+      "examples": [
+        "I have been studying English since 2019.",
+        "How long have you been working there?",
+        "I have known my manager for five years.",
+        "Could you tell me about your previous job?"
+      ],
+      "common_mistake": {
+        "wrong": "I am learning Python since three years.",
+        "right": "I have been learning Python for three years."
+      }
+    },
+    "mini_check": [
+      {
+        "question": "I ___ (work) here for two years.",
+        "answer": "have been working"
+      },
+      {
+        "question": "for or since: ___ 2021",
+        "answer": "since"
+      },
+      {
+        "question": "Make it more polite: 'Tell me about the salary.'",
+        "answer": "Could you tell me about the salary?"
+      }
+    ],
+    "scenario_id": "job_interview_b2",
+    "exercise_ids": [
+      "ex_b2_t1_01",
+      "ex_b2_t1_02",
+      "ex_b2_t1_03",
+      "ex_b2_t1_04",
+      "ex_b2_t1_05",
+      "ex_b2_t1_06",
+      "ex_b2_t1_07",
+      "ex_b2_t1_08",
+      "ex_b2_t1_09",
+      "ex_b2_t1_10",
+      "ex_b2_t1_11",
+      "ex_b2_t1_12",
+      "ex_b2_t1_13",
+      "ex_b2_t1_14",
+      "ex_b2_t1_15"
+    ],
+    "test_pool_ids": [
+      "tq_b2_t1_01",
+      "tq_b2_t1_02",
+      "tq_b2_t1_03",
+      "tq_b2_t1_04",
+      "tq_b2_t1_05",
+      "tq_b2_t1_06",
+      "tq_b2_t1_07",
+      "tq_b2_t1_08",
+      "tq_b2_t1_09",
+      "tq_b2_t1_10",
+      "tq_b2_t1_11",
+      "tq_b2_t1_12",
+      "tq_b2_t1_13",
+      "tq_b2_t1_14",
+      "tq_b2_t1_15"
+    ]
+  },
+  {
+    "topic_id": "b2_t2",
+    "level": "B2",
+    "order": 2,
+    "title": "Технологии и соцсети",
+    "title_en": "Technology and social media",
+    "explanation_language": "en",
+    "intro": "Learn to discuss technology and social media, express an opinion and describe processes using the passive.",
+    "vocabulary": [
+      {
+        "word_id": "w_b2_t2_01",
+        "word": "privacy",
+        "ipa": "/ˈprɪvəsi/",
+        "pos": "noun",
+        "translation_ru": "конфиденциальность, частная жизнь",
+        "example_en": "Many users worry about their privacy online.",
+        "example_ru": "Многие пользователи беспокоятся о конфиденциальности в сети."
+      },
+      {
+        "word_id": "w_b2_t2_02",
+        "word": "device",
+        "ipa": "/dɪˈvaɪs/",
+        "pos": "noun",
+        "translation_ru": "устройство",
+        "example_en": "Please turn off all electronic devices.",
+        "example_ru": "Пожалуйста, выключите все электронные устройства."
+      },
+      {
+        "word_id": "w_b2_t2_03",
+        "word": "algorithm",
+        "ipa": "/ˈælɡərɪðəm/",
+        "pos": "noun",
+        "translation_ru": "алгоритм",
+        "example_en": "The algorithm decides what you see in your feed.",
+        "example_ru": "Алгоритм решает, что вы видите в ленте."
+      },
+      {
+        "word_id": "w_b2_t2_04",
+        "word": "influence",
+        "ipa": "/ˈɪnfluəns/",
+        "pos": "noun, verb",
+        "translation_ru": "влияние; влиять",
+        "example_en": "Social media has a huge influence on teenagers.",
+        "example_ru": "Соцсети сильно влияют на подростков."
+      },
+      {
+        "word_id": "w_b2_t2_05",
+        "word": "addiction",
+        "ipa": "/əˈdɪkʃn/",
+        "pos": "noun",
+        "translation_ru": "зависимость",
+        "example_en": "Phone addiction is a real problem.",
+        "example_ru": "Зависимость от телефона — реальная проблема."
+      },
+      {
+        "word_id": "w_b2_t2_06",
+        "word": "data",
+        "ipa": "/ˈdeɪtə/",
+        "pos": "noun",
+        "translation_ru": "данные",
+        "example_en": "Your data is stored on the company's servers.",
+        "example_ru": "Ваши данные хранятся на серверах компании."
+      },
+      {
+        "word_id": "w_b2_t2_07",
+        "word": "account",
+        "ipa": "/əˈkaʊnt/",
+        "pos": "noun",
+        "translation_ru": "аккаунт, учётная запись",
+        "example_en": "My account was hacked last week.",
+        "example_ru": "Мой аккаунт взломали на прошлой неделе."
+      },
+      {
+        "word_id": "w_b2_t2_08",
+        "word": "post",
+        "ipa": "/pəʊst/",
+        "pos": "verb, noun",
+        "translation_ru": "публиковать; пост",
+        "example_en": "She posts a new video every day.",
+        "example_ru": "Она каждый день публикует новое видео."
+      },
+      {
+        "word_id": "w_b2_t2_09",
+        "word": "follower",
+        "ipa": "/ˈfɒləʊə/",
+        "pos": "noun",
+        "translation_ru": "подписчик",
+        "example_en": "The blogger has over a million followers.",
+        "example_ru": "У блогера больше миллиона подписчиков."
+      },
+      {
+        "word_id": "w_b2_t2_10",
+        "word": "screen time",
+        "ipa": "/ˈskriːn taɪm/",
+        "pos": "noun",
+        "translation_ru": "время у экрана",
+        "example_en": "I try to reduce my screen time.",
+        "example_ru": "Я стараюсь сократить время у экрана."
+      },
+      {
+        "word_id": "w_b2_t2_11",
+        "word": "fake news",
+        "ipa": "/ˌfeɪk ˈnjuːz/",
+        "pos": "noun",
+        "translation_ru": "фейковые новости",
+        "example_en": "Fake news spreads faster than real news.",
+        "example_ru": "Фейковые новости распространяются быстрее настоящих."
+      },
+      {
+        "word_id": "w_b2_t2_12",
+        "word": "download",
+        "ipa": "/ˌdaʊnˈləʊd/",
+        "pos": "verb",
+        "translation_ru": "скачивать",
+        "example_en": "The app has been downloaded ten million times.",
+        "example_ru": "Приложение скачали десять миллионов раз."
+      }
+    ],
+    "grammar": {
+      "rule_id": "g_b2_passive",
+      "title": "The passive voice",
+      "rule_text": "In the passive, the focus is on the action or the object, not on who does it: be + past participle. Present: Data is collected every day. Past: The app was launched in 2020. Present Perfect: Millions of photos have been uploaded. Future: The results will be published. Use 'by' only if it is important who did it: The post was shared by a famous blogger.",
+      "formula": "am/is/are + past participle · was/were + past participle · has/have been + past participle · will be + past participle",
+      "examples": [
+        "English is spoken all over the world.",
+        "The first iPhone was released in 2007.",
+        "My password has been changed.",
+        "The video was made by a student."
+      ],
+      "common_mistake": {
+        "wrong": "Our data is collect by every app.",
+        "right": "Our data is collected by every app."
+      }
+    },
+    "mini_check": [
+      {
+        "question": "The app ___ (download) a million times last year.",
+        "answer": "was downloaded"
+      },
+      {
+        "question": "Millions of messages ___ sent every day. (is / are)",
+        "answer": "are"
+      },
+      {
+        "question": "Rewrite in the passive: 'Hackers stole my password.'",
+        "answer": "My password was stolen (by hackers)."
+      }
+    ],
+    "scenario_id": "social_media_debate_b2",
+    "exercise_ids": [
+      "ex_b2_t2_01",
+      "ex_b2_t2_02",
+      "ex_b2_t2_03",
+      "ex_b2_t2_04",
+      "ex_b2_t2_05",
+      "ex_b2_t2_06",
+      "ex_b2_t2_07",
+      "ex_b2_t2_08",
+      "ex_b2_t2_09",
+      "ex_b2_t2_10",
+      "ex_b2_t2_11",
+      "ex_b2_t2_12",
+      "ex_b2_t2_13",
+      "ex_b2_t2_14",
+      "ex_b2_t2_15"
+    ],
+    "test_pool_ids": [
+      "tq_b2_t2_01",
+      "tq_b2_t2_02",
+      "tq_b2_t2_03",
+      "tq_b2_t2_04",
+      "tq_b2_t2_05",
+      "tq_b2_t2_06",
+      "tq_b2_t2_07",
+      "tq_b2_t2_08",
+      "tq_b2_t2_09",
+      "tq_b2_t2_10",
+      "tq_b2_t2_11",
+      "tq_b2_t2_12",
+      "tq_b2_t2_13",
+      "tq_b2_t2_14",
+      "tq_b2_t2_15"
+    ]
+  },
+  {
+    "topic_id": "b2_t3",
+    "level": "B2",
+    "order": 3,
+    "title": "Город и экология",
+    "title_en": "The city and the environment",
+    "explanation_language": "en",
+    "intro": "Learn to discuss city problems and the environment, and to talk about imaginary situations and wishes.",
+    "vocabulary": [
+      {
+        "word_id": "w_b2_t3_01",
+        "word": "pollution",
+        "ipa": "/pəˈluːʃn/",
+        "pos": "noun",
+        "translation_ru": "загрязнение",
+        "example_en": "Air pollution is a big problem in many cities.",
+        "example_ru": "Загрязнение воздуха — большая проблема во многих городах."
+      },
+      {
+        "word_id": "w_b2_t3_02",
+        "word": "traffic",
+        "ipa": "/ˈtræfɪk/",
+        "pos": "noun",
+        "translation_ru": "дорожное движение, пробки",
+        "example_en": "The traffic is terrible in the morning.",
+        "example_ru": "Утром ужасные пробки."
+      },
+      {
+        "word_id": "w_b2_t3_03",
+        "word": "recycling",
+        "ipa": "/ˌriːˈsaɪklɪŋ/",
+        "pos": "noun",
+        "translation_ru": "переработка отходов",
+        "example_en": "Recycling helps to reduce waste.",
+        "example_ru": "Переработка помогает сократить количество отходов."
+      },
+      {
+        "word_id": "w_b2_t3_04",
+        "word": "sustainable",
+        "ipa": "/səˈsteɪnəbl/",
+        "pos": "adjective",
+        "translation_ru": "экологичный, устойчивый",
+        "example_en": "We need more sustainable ways to travel.",
+        "example_ru": "Нам нужны более экологичные способы передвижения."
+      },
+      {
+        "word_id": "w_b2_t3_05",
+        "word": "policy",
+        "ipa": "/ˈpɒləsi/",
+        "pos": "noun",
+        "translation_ru": "политика (курс мер)",
+        "example_en": "The city has a new policy on parking.",
+        "example_ru": "В городе новая политика в отношении парковки."
+      },
+      {
+        "word_id": "w_b2_t3_06",
+        "word": "public transport",
+        "ipa": "/ˌpʌblɪk ˈtrænspɔːt/",
+        "pos": "noun",
+        "translation_ru": "общественный транспорт",
+        "example_en": "Public transport here is cheap and fast.",
+        "example_ru": "Общественный транспорт здесь дешёвый и быстрый."
+      },
+      {
+        "word_id": "w_b2_t3_07",
+        "word": "environment",
+        "ipa": "/ɪnˈvaɪrənmənt/",
+        "pos": "noun",
+        "translation_ru": "окружающая среда",
+        "example_en": "We must protect the environment.",
+        "example_ru": "Мы должны защищать окружающую среду."
+      },
+      {
+        "word_id": "w_b2_t3_08",
+        "word": "waste",
+        "ipa": "/weɪst/",
+        "pos": "noun",
+        "translation_ru": "отходы",
+        "example_en": "Plastic waste ends up in the ocean.",
+        "example_ru": "Пластиковые отходы попадают в океан."
+      },
+      {
+        "word_id": "w_b2_t3_09",
+        "word": "emissions",
+        "ipa": "/iˈmɪʃnz/",
+        "pos": "noun",
+        "translation_ru": "выбросы",
+        "example_en": "Cars produce a lot of emissions.",
+        "example_ru": "Машины производят много выбросов."
+      },
+      {
+        "word_id": "w_b2_t3_10",
+        "word": "green space",
+        "ipa": "/ˌɡriːn ˈspeɪs/",
+        "pos": "noun",
+        "translation_ru": "зелёная зона",
+        "example_en": "The park is the only green space in the area.",
+        "example_ru": "Парк — единственная зелёная зона в районе."
+      },
+      {
+        "word_id": "w_b2_t3_11",
+        "word": "mayor",
+        "ipa": "/meə/",
+        "pos": "noun",
+        "translation_ru": "мэр",
+        "example_en": "The mayor promised to plant more trees.",
+        "example_ru": "Мэр пообещал посадить больше деревьев."
+      },
+      {
+        "word_id": "w_b2_t3_12",
+        "word": "resident",
+        "ipa": "/ˈrezɪdənt/",
+        "pos": "noun",
+        "translation_ru": "житель",
+        "example_en": "Local residents are against the new road.",
+        "example_ru": "Местные жители против новой дороги."
+      }
+    ],
+    "grammar": {
+      "rule_id": "g_b2_second_conditional",
+      "title": "Second Conditional; wish",
+      "rule_text": "The Second Conditional talks about unreal or unlikely situations in the present or future: If + Past Simple, would + verb. If I were the mayor, I would build more bike lanes. 'Were' is used for all persons in formal English (If I were …); 'was' is common in informal speech. Wish + Past Simple expresses a wish about the present that is not true now: I wish there were fewer cars (there are many cars now). Don't use would after if.",
+      "formula": "If + Past Simple, would + verb · I wish + Past Simple",
+      "examples": [
+        "If I were the mayor, I would ban cars in the centre.",
+        "If people recycled more, there would be less waste.",
+        "I wish I lived near the sea.",
+        "What would you do if you had more time?"
+      ],
+      "common_mistake": {
+        "wrong": "If I would be the mayor, I would build more parks.",
+        "right": "If I were the mayor, I would build more parks."
+      }
+    },
+    "mini_check": [
+      {
+        "question": "If I ___ (have) a car, I would drive to work.",
+        "answer": "had"
+      },
+      {
+        "question": "I wish I ___ (live) in the countryside.",
+        "answer": "lived"
+      },
+      {
+        "question": "Find the mistake: 'If I would be rich, I would travel.'",
+        "answer": "If I were rich, I would travel."
+      }
+    ],
+    "scenario_id": "city_mayor_b2",
+    "exercise_ids": [
+      "ex_b2_t3_01",
+      "ex_b2_t3_02",
+      "ex_b2_t3_03",
+      "ex_b2_t3_04",
+      "ex_b2_t3_05",
+      "ex_b2_t3_06",
+      "ex_b2_t3_07",
+      "ex_b2_t3_08",
+      "ex_b2_t3_09",
+      "ex_b2_t3_10",
+      "ex_b2_t3_11",
+      "ex_b2_t3_12",
+      "ex_b2_t3_13",
+      "ex_b2_t3_14",
+      "ex_b2_t3_15"
+    ],
+    "test_pool_ids": [
+      "tq_b2_t3_01",
+      "tq_b2_t3_02",
+      "tq_b2_t3_03",
+      "tq_b2_t3_04",
+      "tq_b2_t3_05",
+      "tq_b2_t3_06",
+      "tq_b2_t3_07",
+      "tq_b2_t3_08",
+      "tq_b2_t3_09",
+      "tq_b2_t3_10",
+      "tq_b2_t3_11",
+      "tq_b2_t3_12",
+      "tq_b2_t3_13",
+      "tq_b2_t3_14",
+      "tq_b2_t3_15"
+    ]
+  }
+]

@@ -4,7 +4,7 @@ Django REST Framework modular monolith for a language-learning application. The 
 
 ## Run using the restored PostgreSQL database
 
-The restored backup was found in the local PostgreSQL database `linguabot_local` on port `5432`. The actual schema includes the lower-case `users` table with a `password_hash` column, 40 placement-test questions, 12 scenarios and 120 exercises. The `.env` file is loaded automatically and is excluded from Git; do not share or commit it.
+The restored backup is in the local PostgreSQL database `linguabot_local` on port `5433`. The actual schema includes the lower-case `users` table with a `password_hash` column, 40 placement-test questions, 12 scenarios and 120 exercises. The `.env` file is loaded automatically and is excluded from Git; do not share or commit it.
 
 From PowerShell in the repository directory, run:
 
@@ -14,7 +14,7 @@ From PowerShell in the repository directory, run:
 
 The script checks settings, applies additive Django migrations (including Django auth/content-type support, language preferences and progress), and starts the server at `http://127.0.0.1:8000/`. The migrations router leaves the restored `scenarios`, `exercises`, `exercise_attempts`, `chat_sessions`, and `chat_messages` tables in place; APIs read and write those existing tables rather than creating replacements.
 
-The restored backup initially had no user rows. A local demo account has now been created for the video walkthrough: `demo@linguabot.local` / `LinguabotDemo2026!`. Register another account from the login screen or API as needed; registration stores Django password hashes in the existing `users.password_hash` column.
+The restored database currently has no user rows. Register an account from the login screen or API before trying to sign in; registration stores Django password hashes in the existing `users.password_hash` column.
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py test modules.users.tests modules.placement_test.tests --settings=config.test_settings
@@ -43,11 +43,11 @@ Demo account: `demo@linguabot.local` / `LinguabotDemo2026!`. Demo seed commands 
 5. Send a message to the local tutor and view the persisted conversation and any correction.
 6. Refresh the progress card to see activity totals.
 
-The built-in tutor is deterministic demonstration logic, not a trained language model. To connect an already-running local Ollama server, set `LOCAL_AI_PROVIDER=ollama`, `LOCAL_AI_BASE_URL` and `LOCAL_AI_MODEL` in the process environment. The adapter sends one request to Ollama's local `/api/chat` endpoint and requires the `corrected`, `corrections`, and `reply` response contract. Ollama integration has not been validated against a running model in this workspace.
+The built-in tutor is deterministic demonstration logic, not a trained language model. To connect an already-running local Ollama server, set `LOCAL_AI_PROVIDER=ollama`, `LOCAL_AI_BASE_URL` and `LOCAL_AI_MODEL` in the process environment. For example, the Qwen3-4B-Instruct-2507 Q4_K_M model is `qwen3:4b-instruct-2507-q4_K_M`. The adapter sends one request to Ollama's local `/api/chat` endpoint and requires the `corrected`, `corrections`, and `reply` response contract. It requests a 16,384-token context so the rule catalog and examples fit; Ollama's 4,096-token default is too small for this prompt. The live Qwen3 chat was validated through the DRF endpoint using isolated SQLite test settings. This did not exercise the restored PostgreSQL database; configure the local, untracked `.env` before running against PostgreSQL.
 
 The current 95-rule catalog is packaged at `modules/assistant/grammar_rules.json`. Rules were confirmed human-reviewed and marked accordingly in the packaged catalog. The backend decides which catalog-backed grammar corrections to explain: A1–A2 get at most one Russian explanation per turn; B1–B2 get at most two English explanations. Vocabulary, spelling, `dependent_preposition`, `other`, and rules unavailable at the learner's level are not explained. A rule already explained in the same conversation does not use another explanation slot.
 
-The restored scenario schema stores target grammar as free text (`target_grammar_ru`), not as rule IDs. Scenario-specific priority is applied only when structured `target_rules` are available; with the current backup, the selection falls back to the configured high-priority errors and then sentence order.
+The restored scenario schema stores target grammar as free text (`target_grammar_ru`), not as rule IDs. Scenario-specific priority is applied only when structured `target_rules` are available; with the current backup, the selection falls back to the configured high-priority errors and then sentence order. `topics.json` contains 12 topic-level grammar IDs (`g_*`); these are not part of the backend's 95-rule catalog and must be mapped before they can populate scenario `target_rules`.
 
 ## Restored PostgreSQL schema
 

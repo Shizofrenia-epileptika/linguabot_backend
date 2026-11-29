@@ -141,10 +141,10 @@
     <div class="grid">
       <section id="auth-card" class="card">
         <h2>Вход в учебный кабинет</h2>
-        <p class="muted">Для демонстрации можно войти готовой учётной записью. Можно также зарегистрировать своего пользователя.</p>
+        <p class="muted">Введите данные зарегистрированной учётной записи или создайте аккаунт, если его ещё нет в этой базе.</p>
         <form id="auth-form">
-          <label>Email<input id="email" type="email" value="demo@linguabot.local" required></label>
-          <label>Пароль<input id="password" type="password" value="LinguabotDemo2026!" required></label>
+          <label>Email<input id="email" type="email" placeholder="you@example.com" required></label>
+          <label>Пароль<input id="password" type="password" autocomplete="current-password" required></label>
           <div class="row">
             <button type="submit">Войти</button>
             <button id="register" class="secondary" type="button">Создать аккаунт</button>
@@ -342,7 +342,11 @@
       (message.corrections || []).forEach((correction) => {
         const note = document.createElement("div");
         note.className = "correction";
-        note.textContent = `${correction.original} → ${correction.corrected}. ${correction.explanation}`;
+        const corrected = correction.corrected ?? correction.correct;
+        const explanation = typeof correction.explanation === "string"
+          ? correction.explanation.trim()
+          : "";
+        note.textContent = `${correction.original} → ${corrected}.${explanation ? ` ${explanation}` : ""}`;
         bubble.append(note);
       });
       $("chat-log").append(bubble);

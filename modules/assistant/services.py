@@ -88,6 +88,9 @@ class OllamaTutor:
                     "name": rule["name"],
                     "category": rule["category"],
                     "levels": rule["levels"],
+                    "text_en": rule.get("text_en", ""),
+                    "wrong": rule.get("wrong", ""),
+                    "right": rule.get("right", ""),
                 }
                 for rule in catalog.values()
             ]
@@ -110,12 +113,23 @@ class OllamaTutor:
             "You are a supportive English conversation partner. Correct every "
             "grammar, vocabulary, and spelling error in the learner's latest "
             "message, making only minimal changes. Do not decide which errors to "
-            "explain. Return one JSON object with exactly these keys in this order: "
+            "explain. Continue the existing conversation: use previous turns to "
+            "understand references, answer the learner's latest message in context, "
+            "and do not restart with a generic greeting or unrelated question. "
+            "Remember facts and questions from earlier turns. If the latest message "
+            "is a follow-up, respond to that follow-up. Return one JSON object with "
+            "exactly these keys in this order: "
             "'corrected', 'corrections', 'reply'. 'corrected' is the complete "
             "corrected learner message, or an exact copy if there are no errors. "
             "'corrections' contains every detected error as objects with string "
             "fields 'original', 'correct', and 'rule_id'. Use only rule_id values "
-            "from the supplied catalog; use 'other' if no rule fits. 'reply' is a "
+            "from the supplied catalog; use the rule descriptions and examples "
+            "to choose the most specific match, and use 'other' if none fits. "
+            "'original' and 'correct' should contain only the smallest corrected "
+            "phrase. A to_be rule applies only to am/is/are errors, never to "
+            "have/has errors. For example, 'I has a book' -> 'I have a book' is "
+            "a Present Simple subject-verb error and should use present_simple_s. "
+            "'reply' is a "
             "natural continuation of the conversation and must not mention or "
             "explain corrections. The learner's CEFR level is "
             f"{learner_level or 'unknown'}. Rule catalog: "
@@ -135,6 +149,7 @@ class OllamaTutor:
                 "messages": messages,
                 "stream": False,
                 "format": self.RESPONSE_SCHEMA,
+                "options": {"num_ctx": 16384},
             }
         ).encode("utf-8")
         request = Request(

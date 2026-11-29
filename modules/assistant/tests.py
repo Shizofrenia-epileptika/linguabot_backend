@@ -99,6 +99,10 @@ class CorrectionPolicyTests(SimpleTestCase):
     def test_ollama_contract_returns_corrected_reply_and_backend_explanations(
         self, urlopen
     ):
+        history = [
+            {"role": "user", "content": "I work in a bakery."},
+            {"role": "assistant", "content": "What do you enjoy making there?"},
+        ]
         model_result = {
             "corrected": "Yesterday I went to the museum.",
             "corrections": [
@@ -119,7 +123,7 @@ class CorrectionPolicyTests(SimpleTestCase):
         result = OllamaTutor().reply(
             language_code="en",
             user_message="Yesterday I go to the museum.",
-            history=[],
+            history=history,
             scenario=None,
             learner_level="A2",
             previously_explained=set(),
@@ -129,8 +133,24 @@ class CorrectionPolicyTests(SimpleTestCase):
         self.assertEqual(result["reply"], model_result["reply"])
         self.assertTrue(result["corrections"][0]["explained"])
         sent_payload = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))
+        self.assertGreaterEqual(sent_payload["options"]["num_ctx"], 16384)
         self.assertIn("corrected", sent_payload["messages"][0]["content"])
         self.assertIn("rule_id", sent_payload["messages"][0]["content"])
+        self.assertIn("text_en", sent_payload["messages"][0]["content"])
+        self.assertIn("She work and have a car.", sent_payload["messages"][0]["content"])
+        self.assertIn("I has a book", sent_payload["messages"][0]["content"])
+        self.assertIn(
+            "answer the learner's latest message in context",
+            sent_payload["messages"][0]["content"],
+        )
+        self.assertEqual(
+            sent_payload["messages"][-3:],
+            [
+                {"role": "user", "content": "I work in a bakery."},
+                {"role": "assistant", "content": "What do you enjoy making there?"},
+                {"role": "user", "content": "Yesterday I go to the museum."},
+            ],
+        )
 
     @override_settings(
         LOCAL_AI_BASE_URL="http://127.0.0.1:11434",

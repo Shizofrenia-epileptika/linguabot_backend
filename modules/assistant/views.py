@@ -57,6 +57,11 @@ class ChatSessionListCreateView(APIView):
             raise serializers.ValidationError(
                 {"language": "Only English is currently supported."}
             )
+        opening_line = request.data.get("opening_line", "")
+        if not isinstance(opening_line, str) or len(opening_line) > 1000:
+            raise serializers.ValidationError(
+                {"opening_line": "Opening lines must be 1000 characters or fewer."}
+            )
 
         scenario = None
         scenario_id = request.data.get("scenario_id")
@@ -76,10 +81,18 @@ class ChatSessionListCreateView(APIView):
                 ) from exc
 
         if connection.vendor == "postgresql":
-            session = LegacyChatSession.objects.create(
-                user_id=request.user.pk,
-                scenario_id=scenario.pk if scenario else None,
-            )
+            with transaction.atomic():
+                session = LegacyChatSession.objects.create(
+                    user_id=request.user.pk,
+                    scenario_id=scenario.pk if scenario else None,
+                )
+                if opening_line.strip():
+                    LegacyChatMessage.objects.create(
+                        session_id=session.pk,
+                        role="assistant",
+                        content=opening_line.strip(),
+                        corrections=[],
+                    )
             return Response(
                 {
                     "id": session.pk,
@@ -89,11 +102,18 @@ class ChatSessionListCreateView(APIView):
                 status=status.HTTP_201_CREATED,
             )
 
-        session = ChatSession.objects.create(
-            user_id=request.user.pk,
-            language_code=language,
-            scenario=scenario,
-        )
+        with transaction.atomic():
+            session = ChatSession.objects.create(
+                user_id=request.user.pk,
+                language_code=language,
+                scenario=scenario,
+            )
+            if opening_line.strip():
+                ChatMessage.objects.create(
+                    session=session,
+                    role="assistant",
+                    content=opening_line.strip(),
+                )
         return Response(
             {
                 "id": session.pk,
