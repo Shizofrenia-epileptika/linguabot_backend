@@ -120,7 +120,8 @@ class OllamaTutor:
             "is a follow-up, respond to that follow-up. Return one JSON object with "
             "exactly these keys in this order: "
             "'corrected', 'corrections', 'reply'. 'corrected' is the complete "
-            "corrected learner message, or an exact copy if there are no errors. "
+            "corrected learner message, or an exact copy, including capitalization "
+            "and punctuation, if there are no errors. "
             "'corrections' contains every detected error as objects with string "
             "fields 'original', 'correct', and 'rule_id'. Use only rule_id values "
             "from the supplied catalog; use the rule descriptions and examples "
@@ -210,9 +211,15 @@ class OllamaTutor:
                 }
             )
         if not corrections and corrected != user_message:
-            raise AIServiceError(
-                "The local AI changed the learner message without reporting a correction."
+            same_except_formatting = (
+                corrected.strip().rstrip(".!?").casefold()
+                == user_message.strip().rstrip(".!?").casefold()
             )
+            if not same_except_formatting:
+                raise AIServiceError(
+                    "The local AI changed the learner message without reporting a correction."
+                )
+            corrected = user_message
 
         return {
             "corrected": corrected,

@@ -157,6 +157,40 @@ class CorrectionPolicyTests(SimpleTestCase):
         LOCAL_AI_MODEL="test-model",
     )
     @patch("modules.assistant.services.urlopen")
+    def test_ollama_formatting_only_change_preserves_original_message(self, urlopen):
+        response_body = json.dumps(
+            {
+                "message": {
+                    "content": json.dumps(
+                        {
+                            "corrected": "Yes.",
+                            "corrections": [],
+                            "reply": "What do you like about it?",
+                        }
+                    )
+                }
+            }
+        ).encode("utf-8")
+        urlopen.return_value.__enter__.return_value.read.return_value = response_body
+
+        result = OllamaTutor().reply(
+            language_code="en",
+            user_message="yes",
+            history=[],
+            scenario=None,
+            learner_level="A1",
+            previously_explained=set(),
+        )
+
+        self.assertEqual(result["corrected"], "yes")
+        self.assertEqual(result["corrections"], [])
+        self.assertEqual(result["reply"], "What do you like about it?")
+
+    @override_settings(
+        LOCAL_AI_BASE_URL="http://127.0.0.1:11434",
+        LOCAL_AI_MODEL="test-model",
+    )
+    @patch("modules.assistant.services.urlopen")
     def test_ollama_rejects_old_response_contract(self, urlopen):
         response_body = json.dumps(
             {"message": {"content": json.dumps({"message": "Hello", "corrections": []})}}
