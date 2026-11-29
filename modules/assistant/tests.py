@@ -1,4 +1,5 @@
 import json
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from django.test import SimpleTestCase, override_settings
@@ -147,10 +148,72 @@ class CorrectionPolicyTests(SimpleTestCase):
             sent_payload["messages"][-3:],
             [
                 {"role": "user", "content": "I work in a bakery."},
-                {"role": "assistant", "content": "What do you enjoy making there?"},
+                {
+                    "role": "assistant",
+                    "content": json.dumps(
+                        {
+                            "corrected": "",
+                            "corrections": [],
+                            "reply": "What do you enjoy making there?",
+                        }
+                    ),
+                },
                 {"role": "user", "content": "Yesterday I go to the museum."},
             ],
         )
+
+    @override_settings(
+        LOCAL_AI_BASE_URL="http://127.0.0.1:11434",
+        LOCAL_AI_MODEL="test-model",
+    )
+    @patch("modules.assistant.services.urlopen")
+    def test_scenario_prompt_uses_topics_role_targets_and_turn_position(self, urlopen):
+        response_body = json.dumps(
+            {
+                "message": {
+                    "content": json.dumps(
+                        {
+                            "corrected": "I go fishing.",
+                            "corrections": [],
+                            "reply": "What did you catch?",
+                        }
+                    )
+                }
+            }
+        ).encode("utf-8")
+        urlopen.return_value.__enter__.return_value.read.return_value = response_body
+        scenario = SimpleNamespace(
+            title="Weekend plans",
+            bot_role="a friendly fishing guide",
+            goal="Talk about weekend activities.",
+            conversation_topics=["weekend plans", "fishing"],
+            target_vocabulary=["fishing rod", "lake"],
+            target_grammar_ru="Past Simple",
+            target_rules=["past_tense_needed"],
+        )
+        history = [
+            {"role": "user", "content": f"Turn {index}"}
+            for index in range(4)
+        ]
+
+        OllamaTutor().reply(
+            language_code="en",
+            user_message="I go fishing.",
+            history=history,
+            scenario=scenario,
+            learner_level="A2",
+            previously_explained=set(),
+        )
+
+        system_prompt = json.loads(
+            urlopen.call_args.args[0].data
+        )["messages"][0]["content"]
+        self.assertIn("a friendly fishing guide", system_prompt)
+        self.assertIn("Talk about weekend activities.", system_prompt)
+        self.assertIn("Current topic: fishing", system_prompt)
+        self.assertIn("fishing rod; lake", system_prompt)
+        self.assertIn("Past Simple", system_prompt)
+        self.assertIn("past_tense_needed", system_prompt)
 
     @override_settings(
         LOCAL_AI_BASE_URL="http://127.0.0.1:11434",
