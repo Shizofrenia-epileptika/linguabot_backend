@@ -15,7 +15,7 @@ def _legacy_exercise_options(exercise):
     payload = exercise.payload or {}
     if not isinstance(payload, dict):
         return []
-    options = payload.get("options", [])
+    options = payload.get("options", payload.get("words", []))
     return options if isinstance(options, list) else []
 
 
