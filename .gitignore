@@ -15,6 +15,7 @@ modules/placement_test/__pycache__/*
 REPORT_WEEK_1.md
 REPORT_WEEK_2.md
 REPORT_WEEK_3.md
+pravki.md
 demo.sqlite3
 demo_local.sqlite3
 .env

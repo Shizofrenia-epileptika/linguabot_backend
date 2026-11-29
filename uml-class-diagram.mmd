@@ -1,0 +1,102 @@
+classDiagram
+direction LR
+
+namespace AccountProgress {
+  class User {
+    +id: BigAutoField
+    +email: TextField
+    +current_lvl: CharField
+  }
+  class UserLanguage {
+    +user_id: BigInteger
+    +language_code: CharField
+  }
+  class ProgressEvent {
+    +user_id: BigInteger
+    +event_type: CharField
+    +score: Integer
+  }
+}
+
+namespace Learning {
+  class Scenario {
+    +id: BigAutoField
+    +level: CharField
+    +title: TextField
+    +topic_id: BigInteger
+  }
+  class Exercise {
+    +id: BigAutoField
+    +topic_id: BigInteger
+    +level: CharField
+    +task_type: TextField
+    +prompt: TextField
+  }
+  class ExerciseAttempt {
+    +id: BigAutoField
+    +user_id: BigInteger
+    +exercise_id: BigInteger
+    +is_correct: Boolean
+  }
+}
+
+namespace PlacementTest {
+  class LevelTestItem {
+    +id: BigAutoField
+    +level: CharField
+    +skill: TextField
+    +question_type: TextField
+    +prompt: TextField
+  }
+  class LevelTestAttempt {
+    +id: BigAutoField
+    +user_id: BigInteger
+    +result_level: CharField
+    +score: Integer
+  }
+  class LevelTestAnswer {
+    +attempt_id: BigInteger
+    +item_id: BigInteger
+    +answer: JSON
+    +is_correct: Boolean
+  }
+}
+
+namespace Conversation {
+  class ChatSession {
+    +id: BigAutoField
+    +user_id: BigInteger
+    +scenario_id: BigInteger
+  }
+  class ChatMessage {
+    +id: BigAutoField
+    +session_id: BigInteger
+    +role: TextField
+    +content: TextField
+    +corrections: JSON
+  }
+  class UserError {
+    +id: BigAutoField
+    +user_id: BigInteger
+    +origin: TextField
+    +rule_id: TextField
+    +original: TextField
+    +corrected: TextField
+  }
+  class ChatUserErrorMetadata {
+    +user_error_id: BigInteger
+    +session_id: BigInteger
+    +turn_number: Integer
+    +explained_in_chat: Boolean
+  }
+}
+
+User "1" ..> "0..1" UserLanguage
+User "1" ..> "0..*" ProgressEvent
+Exercise "1" ..> "0..*" ExerciseAttempt
+LevelTestAttempt "1" ..> "0..*" LevelTestAnswer
+LevelTestItem "1" ..> "0..*" LevelTestAnswer
+Scenario "0..1" --> "0..*" ChatSession
+ChatSession "1" --> "0..*" ChatMessage
+ChatSession "1" ..> "0..*" ChatUserErrorMetadata
+UserError "1" ..> "0..1" ChatUserErrorMetadata

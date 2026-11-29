@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="770" viewBox="0 110 1800 770" role="img" aria-labelledby="title description">
+  <title id="title">Классовая диаграмма Linguabot Backend</title>
+  <desc id="description">Основные Django-модели пользователей, обучения, тестирования, чата и прогресса с ключевыми атрибутами и связями.</desc>
+  <defs>
+    <marker id="arrowFk" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#6b7890" stroke-width="1.5"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #17253d; }
+      .panel { fill: #f8faff; stroke: #dce4f1; stroke-width: 1.5; }
+      .panelTitle { font-size: 18px; font-weight: 700; letter-spacing: .3px; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 17px; fill: #61708a; }
+      .card { fill: #ffffff; stroke: #ced8e7; stroke-width: 1.5; }
+      .cardHead { fill: #edf3ff; }
+      .className { font-size: 19px; font-weight: 700; }
+      .field { font-size: 15px; fill: #34445d; }
+      .lineFk, .lineId { fill: none; stroke: #6b7890; stroke-width: 2; marker-end: url(#arrowFk); }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1050" fill="#ffffff"/>
+  <rect class="panel" x="40" y="130" width="320" height="720" rx="18"/>
+  <rect class="panel" x="390" y="130" width="360" height="720" rx="18"/>
+  <rect class="panel" x="780" y="130" width="360" height="720" rx="18"/>
+  <rect class="panel" x="1170" y="130" width="590" height="720" rx="18"/>
+  <text class="panelTitle" x="62" y="169" fill="#3155a5">ПОЛЬЗОВАТЕЛИ И ПРОГРЕСС</text>
+  <text class="panelTitle" x="412" y="169" fill="#3155a5">ОБУЧЕНИЕ</text>
+  <text class="panelTitle" x="802" y="169" fill="#3155a5">ТЕСТИРОВАНИЕ УРОВНЯ</text>
+  <text class="panelTitle" x="1192" y="169" fill="#3155a5">СЦЕНАРНЫЙ ЧАТ И КОРРЕКЦИИ</text>
+
+  <!-- Associations are drawn behind the class cards. -->
+  <path class="lineId" d="M200 350 V435"/>
+  <path class="lineId" d="M335 275 H350 V725 H335"/>
+
+  <path class="lineId" d="M575 590 V665"/>
+
+  <path class="lineId" d="M960 590 V665"/>
+  <path class="lineId" d="M1110 285 H1128 V740 H1110"/>
+
+  <path class="lineFk" d="M730 340 H760 V390 H1155 V285 H1195"/>
+  <path class="lineFk" d="M1445 285 H1470"/>
+  <path class="lineId" d="M1320 360 V405 H1458 V565 H1470"/>
+  <path class="lineId" d="M1445 565 H1470"/>
+
+  <!-- users -->
+  <g>
+    <rect class="card" x="65" y="210" width="270" height="140" rx="10"/>
+    <path class="cardHead" d="M75 210 H325 Q335 210 335 220 V252 H65 V220 Q65 210 75 210Z"/>
+    <text class="className" x="82" y="239">User</text>
+    <text class="field" x="82" y="278">+ id: BigAutoField</text>
+    <text class="field" x="82" y="301">+ email: TextField</text>
+    <text class="field" x="82" y="343">+ current_lvl: CharField</text>
+  </g>
+  <g>
+    <rect class="card" x="65" y="435" width="270" height="120" rx="10"/>
+    <path class="cardHead" d="M75 435 H325 Q335 435 335 445 V477 H65 V445 Q65 435 75 435Z"/>
+    <text class="className" x="82" y="464">UserLanguage</text>
+    <text class="field" x="82" y="503">+ user_id: BigInteger</text>
+    <text class="field" x="82" y="526">+ language_code: CharField</text>
+  </g>
+  <g>
+    <rect class="card" x="65" y="650" width="270" height="150" rx="10"/>
+    <path class="cardHead" d="M75 650 H325 Q335 650 335 660 V692 H65 V660 Q65 650 75 650Z"/>
+    <text class="className" x="82" y="679">ProgressEvent</text>
+    <text class="field" x="82" y="718">+ user_id: BigInteger</text>
+    <text class="field" x="82" y="741">+ event_type: CharField</text>
+    <text class="field" x="82" y="787">+ score / max_score: Integer</text>
+  </g>
+
+  <!-- learning -->
+  <g>
+    <rect class="card" x="420" y="210" width="310" height="155" rx="10"/>
+    <path class="cardHead" d="M430 210 H720 Q730 210 730 220 V252 H420 V220 Q420 210 430 210Z"/>
+    <text class="className" x="437" y="239">Scenario</text>
+    <text class="field" x="437" y="279">+ id, level</text>
+    <text class="field" x="437" y="302">+ title</text>
+    <text class="field" x="437" y="325">+ topic_id: BigInteger</text>
+  </g>
+  <g>
+    <rect class="card" x="420" y="445" width="310" height="145" rx="10"/>
+    <path class="cardHead" d="M430 445 H720 Q730 445 730 455 V487 H420 V455 Q420 445 430 445Z"/>
+    <text class="className" x="437" y="474">Exercise</text>
+    <text class="field" x="437" y="514">+ id, topic_id, level</text>
+    <text class="field" x="437" y="537">+ task_type, prompt</text>
+  </g>
+  <g>
+    <rect class="card" x="420" y="665" width="310" height="150" rx="10"/>
+    <path class="cardHead" d="M430 665 H720 Q730 665 730 675 V707 H420 V675 Q420 665 430 665Z"/>
+    <text class="className" x="437" y="694">ExerciseAttempt</text>
+    <text class="field" x="437" y="734">+ id, user_id, exercise_id</text>
+    <text class="field" x="437" y="757">+ is_correct: Boolean</text>
+  </g>
+
+  <!-- placement test -->
+  <g>
+    <rect class="card" x="810" y="210" width="300" height="150" rx="10"/>
+    <path class="cardHead" d="M820 210 H1100 Q1110 210 1110 220 V252 H810 V220 Q810 210 820 210Z"/>
+    <text class="className" x="827" y="239">LevelTestItem</text>
+    <text class="field" x="827" y="279">+ id, level, skill</text>
+    <text class="field" x="827" y="302">+ question_type, prompt</text>
+  </g>
+  <g>
+    <rect class="card" x="810" y="445" width="300" height="145" rx="10"/>
+    <path class="cardHead" d="M820 445 H1100 Q1110 445 1110 455 V487 H810 V455 Q810 445 820 445Z"/>
+    <text class="className" x="827" y="474">LevelTestAttempt</text>
+    <text class="field" x="827" y="514">+ id, user_id</text>
+    <text class="field" x="827" y="537">+ result_level: CharField</text>
+    <text class="field" x="827" y="560">+ score: Integer</text>
+  </g>
+  <g>
+    <rect class="card" x="810" y="665" width="300" height="150" rx="10"/>
+    <path class="cardHead" d="M820 665 H1100 Q1110 665 1110 675 V707 H810 V675 Q810 665 820 665Z"/>
+    <text class="className" x="827" y="694">LevelTestAnswer</text>
+    <text class="field" x="827" y="734">+ attempt_id + item_id: PK</text>
+    <text class="field" x="827" y="757">+ answer: JSON</text>
+    <text class="field" x="827" y="780">+ is_correct: Boolean</text>
+  </g>
+
+  <!-- assistant -->
+  <g>
+    <rect class="card" x="1195" y="210" width="250" height="150" rx="10"/>
+    <path class="cardHead" d="M1205 210 H1435 Q1445 210 1445 220 V252 H1195 V220 Q1195 210 1205 210Z"/>
+    <text class="className" x="1212" y="239">ChatSession</text>
+    <text class="field" x="1212" y="279">+ id, user_id</text>
+    <text class="field" x="1212" y="302">+ scenario_id</text>
+  </g>
+  <g>
+    <rect class="card" x="1470" y="210" width="260" height="150" rx="10"/>
+    <path class="cardHead" d="M1480 210 H1720 Q1730 210 1730 220 V252 H1470 V220 Q1470 210 1480 210Z"/>
+    <text class="className" x="1487" y="239">ChatMessage</text>
+    <text class="field" x="1487" y="279">+ id, session_id</text>
+    <text class="field" x="1487" y="302">+ role, content</text>
+    <text class="field" x="1487" y="325">+ corrections: JSON</text>
+  </g>
+  <g>
+    <rect class="card" x="1195" y="485" width="250" height="165" rx="10"/>
+    <path class="cardHead" d="M1205 485 H1435 Q1445 485 1445 495 V527 H1195 V495 Q1195 485 1205 485Z"/>
+    <text class="className" x="1212" y="514">UserError</text>
+    <text class="field" x="1212" y="554">+ id, user_id, origin</text>
+    <text class="field" x="1212" y="577">+ rule_id</text>
+    <text class="field" x="1212" y="600">+ original, corrected</text>
+  </g>
+  <g>
+    <rect class="card" x="1470" y="485" width="260" height="165" rx="10"/>
+    <path class="cardHead" d="M1480 485 H1720 Q1730 485 1730 495 V527 H1470 V495 Q1470 485 1480 485Z"/>
+    <text class="className" x="1487" y="514">ChatUserErrorMetadata</text>
+    <text class="field" x="1487" y="554">+ user_error_id</text>
+    <text class="field" x="1487" y="577">+ session_id, turn_number</text>
+    <text class="field" x="1487" y="600">+ explained_in_chat: Boolean</text>
+  </g>
+</svg>
