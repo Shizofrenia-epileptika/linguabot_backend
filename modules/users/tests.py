@@ -87,6 +87,29 @@ class UserApiTests(TestCase):
         self.assertEqual(updated.status_code, 200)
         self.assertEqual(updated.data["email"], "new-address@example.com")
 
+    def test_refresh_uses_legacy_user_table(self):
+        client = APIClient()
+        client.post(
+            "/api/v1/auth/register/",
+            {"email": "learner@example.com", "password": "a-strong-password"},
+            format="json",
+        )
+        login = client.post(
+            "/api/v1/auth/token/",
+            {"email": "learner@example.com", "password": "a-strong-password"},
+            format="json",
+        )
+
+        refreshed = client.post(
+            "/api/v1/auth/token/refresh/",
+            {"refresh": login.data["refresh"]},
+            format="json",
+        )
+
+        self.assertEqual(refreshed.status_code, 200)
+        client.credentials(HTTP_AUTHORIZATION=f"Bearer {refreshed.data['access']}")
+        self.assertEqual(client.get("/api/v1/users/me/").status_code, 200)
+
     def test_registration_rejects_duplicate_email_case_insensitively(self):
         client = APIClient()
         client.post(

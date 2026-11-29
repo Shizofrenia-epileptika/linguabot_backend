@@ -6,6 +6,7 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from .serializers import (
     EmailTokenObtainPairSerializer,
+    LegacyTokenRefreshSerializer,
     ProfileSerializer,
     RegistrationSerializer,
 )
@@ -41,6 +42,7 @@ class EmailTokenObtainPairView(TokenObtainPairView):
 
 class PublicTokenRefreshView(TokenRefreshView):
     permission_classes = (AllowAny,)
+    serializer_class = LegacyTokenRefreshSerializer
 
 
 class MeView(generics.RetrieveUpdateAPIView):
