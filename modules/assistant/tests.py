@@ -148,16 +148,7 @@ class CorrectionPolicyTests(SimpleTestCase):
             sent_payload["messages"][-3:],
             [
                 {"role": "user", "content": "I work in a bakery."},
-                {
-                    "role": "assistant",
-                    "content": json.dumps(
-                        {
-                            "corrected": "",
-                            "corrections": [],
-                            "reply": "What do you enjoy making there?",
-                        }
-                    ),
-                },
+                {"role": "assistant", "content": "What do you enjoy making there?"},
                 {"role": "user", "content": "Yesterday I go to the museum."},
             ],
         )
@@ -264,6 +255,37 @@ class CorrectionPolicyTests(SimpleTestCase):
             OllamaTutor().reply(
                 language_code="en",
                 user_message="Hello.",
+                history=[],
+                scenario=None,
+                learner_level="A1",
+                previously_explained=set(),
+            )
+
+    @override_settings(
+        LOCAL_AI_BASE_URL="http://127.0.0.1:11434",
+        LOCAL_AI_MODEL="test-model",
+    )
+    @patch("modules.assistant.services.urlopen")
+    def test_ollama_reports_empty_corrected_field(self, urlopen):
+        response_body = json.dumps(
+            {
+                "message": {
+                    "content": json.dumps(
+                        {
+                            "corrected": "",
+                            "corrections": [],
+                            "reply": "What happened next?",
+                        }
+                    )
+                }
+            }
+        ).encode("utf-8")
+        urlopen.return_value.__enter__.return_value.read.return_value = response_body
+
+        with self.assertRaisesRegex(AIServiceError, "empty or invalid 'corrected'"):
+            OllamaTutor().reply(
+                language_code="en",
+                user_message="I went shopping.",
                 history=[],
                 scenario=None,
                 learner_level="A1",

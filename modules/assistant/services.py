@@ -36,7 +36,7 @@ Student: "He must to leave early." -> {"corrected":"He must leave early.","corre
 
 OUTPUT_INSTRUCTIONS = """Reply only with one JSON object. Do not include markdown or extra text.
 Use exactly these keys: "corrected", "corrections", "reply".
-"corrected" is the entire learner message with all genuine language errors corrected using only minimal changes. If there are no errors, copy the input exactly, including its capitalization and punctuation.
+"corrected" is the entire learner message with all genuine language errors corrected using only minimal changes. It must never be empty for a non-empty input. If there are no errors, copy the input exactly, including its capitalization and punctuation.
 "corrections" lists every genuine grammar, vocabulary, and spelling error in order. Use an empty list if there are none. Each item must have exactly "original", "correct", and "rule_id". Use the smallest exact wrong fragment in "original", its correction in "correct", and one rule ID from the supplied catalog. Use "other" only when no listed rule fits.
 "reply" continues the conversation naturally. Use earlier turns to understand references, remember facts and questions, and answer the learner's latest message in context. Do not restart with a generic greeting. Do not mention or explain corrections in "reply".
 Do not correct facts, opinions, or the learner's choice of meaning. Do not mark capitalization, final punctuation, missing apostrophes, or informal chat expressions such as idk, tbh, nah, gonna, or wanna as errors by themselves. Preserve the learner's meaning and informal tone.
@@ -145,19 +145,6 @@ def _build_system_prompt(scenario, learner_level, catalog, history):
     )
 
 
-def _format_assistant_history(content):
-    try:
-        parsed = json.loads(content)
-    except (TypeError, json.JSONDecodeError):
-        parsed = None
-    if isinstance(parsed, dict) and "reply" in parsed:
-        return json.dumps(parsed, ensure_ascii=False)
-    return json.dumps(
-        {"corrected": "", "corrections": [], "reply": content},
-        ensure_ascii=False,
-    )
-
-
 class DemoTutor:
     def reply(
         self,
@@ -241,14 +228,7 @@ class OllamaTutor:
         )
         messages = [{"role": "system", "content": system_prompt}]
         messages.extend(
-            {
-                "role": item["role"],
-                "content": (
-                    _format_assistant_history(item["content"])
-                    if item["role"] == "assistant"
-                    else item["content"]
-                ),
-            }
+            {"role": item["role"], "content": item["content"]}
             for item in history[-12:]
         )
         messages.append({"role": "user", "content": user_message})
@@ -286,15 +266,17 @@ class OllamaTutor:
         corrected = result.get("corrected")
         reply = result.get("reply")
         raw_corrections = result.get("corrections")
-        if (
-            not isinstance(corrected, str)
-            or not corrected.strip()
-            or not isinstance(reply, str)
-            or not reply.strip()
-            or not isinstance(raw_corrections, list)
-        ):
+        if not isinstance(corrected, str) or not corrected.strip():
             raise AIServiceError(
-                "The local AI response must include corrected, corrections, and reply."
+                "The local AI response returned an empty or invalid 'corrected' field."
+            )
+        if not isinstance(reply, str) or not reply.strip():
+            raise AIServiceError(
+                "The local AI response returned an empty or invalid 'reply' field."
+            )
+        if not isinstance(raw_corrections, list):
+            raise AIServiceError(
+                "The local AI response returned an invalid 'corrections' field."
             )
 
         known_rule_ids = set(catalog)
